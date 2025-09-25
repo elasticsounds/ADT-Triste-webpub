@@ -1,3 +1,8 @@
+/**
+ * @module tutorial
+ * @description
+ * Provides the onboarding tutorial for new users, including welcome dialog, step-by-step UI guidance, accessibility support, and keyboard navigation.
+ */
 import { translateText } from './translations.js'; // Import translation function
 import { announceToScreenReader } from './ui_utils.js'; // Import screen reader utility
 
@@ -38,7 +43,10 @@ let tutorialPopup;
 let welcomePopup;
 let popupContainer;
 
-// Create and show the welcome dialog before starting the tutorial
+/**
+ * Shows the welcome dialog before starting the tutorial.
+ * Checks if the tutorial has already been completed and, if not, displays the welcome overlay.
+ */
 export const showWelcome = () => {
   //Check if user has already seen the tutorial
   if (localStorage.getItem(TUTORIAL_SEEN_KEY) === 'true') {
@@ -47,7 +55,7 @@ export const showWelcome = () => {
 
   // Create overlay
   tutorialOverlay = document.createElement('div');
-  tutorialOverlay.className = 'tutorial-overlay';
+  tutorialOverlay.className = 'fixed inset-0 bg-black bg-opacity-50 z-[10000] flex items-center justify-center';
   tutorialOverlay.setAttribute('role', 'dialog');
   tutorialOverlay.setAttribute('aria-modal', 'true');
   tutorialOverlay.setAttribute('aria-labelledby', 'welcome-title');
@@ -55,23 +63,19 @@ export const showWelcome = () => {
 
   // Create welcome popup
   welcomePopup = document.createElement('div');
-  welcomePopup.className = 'tutorial-popup welcome-popup';
-  welcomePopup.style.maxWidth = '400px';
-  welcomePopup.style.textAlign = 'center';
-  //welcomePopup.setAttribute('tabindex', '0'); // Make focusable
+  welcomePopup.className = 'bg-white rounded-lg shadow-lg p-6 max-w-[400px] relative z-[10001] pointer-events-auto text-center animate-tutorialPopIn';
+  welcomePopup.setAttribute('tabindex', '0'); // Make focusable
 
   // Add wave emoji
   const emoji = document.createElement('div');
-  emoji.className = 'welcome-emoji';
+  emoji.className = 'text-[48px] mb-2';
   emoji.textContent = '👋';
-  emoji.style.fontSize = '48px';
-  emoji.style.marginBottom = '10px';
   emoji.setAttribute('role', 'img');
   emoji.setAttribute('aria-label', translateText("tutorial-welcome-emoji-label")); // Add aria-label for screen readers
 
   // Add welcome title
   const welcomeTitle = document.createElement('h2');
-  welcomeTitle.className = 'welcome-title';
+  welcomeTitle.className = 'text-2xl font-bold mb-2';
   welcomeTitle.id = 'welcome-title'; // Add ID for aria-labelledby
   welcomeTitle.setAttribute('tabindex', '-1'); // Make focusable
 
@@ -79,40 +83,30 @@ export const showWelcome = () => {
   // Spanish version of the text.
   welcomeTitle.textContent = translateText("tutorial-welcome-title");
 
-  welcomeTitle.style.fontSize = '24px';
-  welcomeTitle.style.fontWeight = 'bold';
-  welcomeTitle.style.marginBottom = '10px';
-
   // Add subtitle text
   const welcomeText = document.createElement('p');
-  welcomeText.className = 'welcome-text';
+  welcomeText.className = 'text-xl mb-5';
   //welcomeText.innerHTML = 'in its new accessible format!';
   // Spanish version of the text.
   welcomeText.innerHTML = translateText("tutorial-welcome-content");
-  welcomeText.style.fontSize = '20px';
-  welcomeText.style.marginBottom = '20px';
 
   // Add description
   const description = document.createElement('p');
-  description.className = 'welcome-description';
+  description.className = 'text-gray-600 leading-snug mb-6 text-base';
   description.id = 'welcome-description'; // Add ID for aria-describedby
   //description.innerHTML = "Before you dive in, here's a quick tour to show you how to navigate, use the menu, and access helpful features. It won't take long!";
   // Spanish version of the text.
   description.innerHTML = translateText("tutorial-description-content");
-  description.style.color = '#4a5568';
-  description.style.lineHeight = '1.5';
-  description.style.marginBottom = '24px';
-  description.style.fontSize = '16px';
 
   // Add start button
   const startButton = document.createElement('button');
   startButton.textContent = translateText("tutorial-start-button-content");
-  startButton.className = 'tutorial-finish text-base py-2 px-5';
+  startButton.className = 'bg-blue-600 text-white font-medium py-2 px-4 rounded cursor-pointer border-0 hover:bg-blue-700 text-base py-2 px-5';
   startButton.setAttribute('aria-label', translateText("tutorial-start-button-aria-label"));
 
   // Add exit button with a grey x in the top right
   const exitButton = document.createElement('button');
-  exitButton.className = 'exit-button absolute top-2.5 right-5 bg-transparent border-0 cursor-pointer text-2xl text-gray-600';
+  exitButton.className = 'absolute top-2.5 right-5 bg-transparent border-0 cursor-pointer text-2xl text-gray-600';
   exitButton.setAttribute('aria-label', translateText("tutorial-exit-button-aria-label"));
   exitButton.textContent = '×'; // Using proper multiplication symbol instead of x
 
@@ -171,11 +165,14 @@ export const showWelcome = () => {
   }, 100);
 }
 
-// Create and show the tutorial overlay
+/**
+ * Creates and shows the tutorial overlay with step-by-step guidance.
+ * Initializes the tutorial popup and displays the first step.
+ */
 export const showTutorial = () => {
   // Create popup for tutorial steps
   tutorialPopup = document.createElement('div');
-  tutorialPopup.className = 'tutorial-popup';
+  tutorialPopup.className = 'bg-white rounded-lg shadow-lg p-6 max-w-[350px] relative z-[10001] pointer-events-auto animate-tutorialPopIn';
   tutorialPopup.setAttribute('tabindex', '0'); // Make focusable
   tutorialPopup.setAttribute('role', 'dialog');
   tutorialPopup.setAttribute('aria-modal', 'true');
@@ -187,7 +184,12 @@ export const showTutorial = () => {
   showStep(0);
 }
 
-// Show a specific tutorial step
+/**
+ * Shows a specific tutorial step, clones the relevant UI element, and positions the popup.
+ * Handles accessibility, focus management, and screen reader announcements.
+ * @param {number} index - The index of the tutorial step to show.
+ * @private
+ */
 const showStep = (index) => {
   if (index < 0 || index >= tutorialSteps.length) return;
 
@@ -216,7 +218,7 @@ const showStep = (index) => {
 
   // Create a container for the cloned element
   const clonedElementContainer = document.createElement('div');
-  clonedElementContainer.className = 'cloned-element-container';
+  clonedElementContainer.className = 'fixed z-[10002] pointer-events-none cloned-element-container';
   clonedElementContainer.setAttribute('aria-hidden', 'true'); // Hide from screen readers as it's decorative
 
   // Create an exact clone of the element using proper Tailwind classes
@@ -293,7 +295,7 @@ const showStep = (index) => {
 
   // Make the cloned element non-interactive but visible
   clonedElement.style.pointerEvents = 'none';
-  clonedElement.className += ' cloned-interface-element';
+  clonedElement.className += ' cloned-interface-element flex items-center justify-center border-2 border-blue-500/80 rounded-lg bg-white shadow-tutorial animate-pulseBorder';
   clonedElement.setAttribute('aria-hidden', 'true'); // Hide from screen readers
 
   // Position the cloned element based on original element position
@@ -311,19 +313,29 @@ const showStep = (index) => {
   // Add arrow
   if (step.arrow) {
     const arrow = document.createElement('div');
-    arrow.className = `tutorial-arrow tutorial-arrow-${step.arrow}`;
+    arrow.className = `absolute w-0 h-0 border-solid ${
+      step.arrow === 'left'
+        ? 'border-y-[10px] border-r-[15px] border-y-transparent border-r-white left-[-15px] top-[90%] -translate-y-1/2'
+        : step.arrow === 'right'
+        ? 'border-y-[10px] border-l-[15px] border-y-transparent border-l-white right-[-15px] top-[6%] -translate-y-1/2'
+        : step.arrow === 'top'
+        ? 'border-x-[10px] border-b-[15px] border-x-transparent border-b-white top-[-15px] left-1/2 -translate-x-1/2'
+        : step.arrow === 'bottom'
+        ? 'border-x-[10px] border-t-[15px] border-x-transparent border-t-white bottom-[-15px] left-1/2 -translate-x-1/2'
+        : ''
+    }`;
     arrow.setAttribute('aria-hidden', 'true'); // Hide from screen readers as it's decorative
     tutorialPopup.appendChild(arrow);
   }
 
   // Create content
   const titleEl = document.createElement('h3');
-  titleEl.className = 'tutorial-title';
+  titleEl.className = 'text-xl font-semibold mb-4 text-gray-800';
   titleEl.id = `tutorial-title-${index}`;
   titleEl.textContent = step.title;
 
   const contentEl = document.createElement('div'); // Changed to div for better HTML content support
-  contentEl.className = 'tutorial-content';
+  contentEl.className = 'mb-6 text-gray-600 leading-snug text-lg';
   contentEl.id = `tutorial-content-${index}`;
 
   // Set content directly as HTML - no additional processing needed
@@ -331,24 +343,23 @@ const showStep = (index) => {
 
   // Create buttons container
   const buttonsContainer = document.createElement('div');
-  buttonsContainer.className = 'tutorial-buttons';
+  buttonsContainer.className = 'flex justify-between items-center';
 
   // Skip button (always visible)
   const skipButton = document.createElement('button');
   skipButton.textContent = translateText("tutorial-skip");
-  skipButton.className = 'tutorial-skip';
-  skipButton.classList.add('underline');
+  skipButton.className = 'text-gray-500 text-sm p-2 cursor-pointer bg-none border-0 hover:text-gray-600 hover:underline underline';
   skipButton.addEventListener('click', completeTutorial);
 
   // Action button (Next or Finish based on step)
   const actionButton = document.createElement('button');
   if (index === tutorialSteps.length - 1) {
     actionButton.textContent = translateText("finish");
-    actionButton.className = 'tutorial-finish';
+    actionButton.className = 'bg-blue-600 text-white font-medium py-2 px-4 rounded cursor-pointer border-0 hover:bg-blue-700';
     actionButton.addEventListener('click', completeTutorial);
   } else {
     actionButton.textContent = translateText('next');
-    actionButton.className = 'tutorial-next';
+    actionButton.className = 'bg-blue-600 text-white font-medium py-2 px-4 rounded cursor-pointer border-0 hover:bg-blue-700';
     actionButton.addEventListener('click', () => {
       showStep(index + 1);
     });
@@ -381,7 +392,13 @@ announceToScreenReader(
 );
 }
 
-// Setup keyboard navigation for the tutorial
+/**
+ * Sets up keyboard navigation for the tutorial popup.
+ * Handles Escape and Tab key events for accessibility.
+ * @param {HTMLElement} container - The popup container.
+ * @param {HTMLElement[]} focusableElements - Array of focusable elements within the popup.
+ * @private
+ */
 const setupKeyboardNavigation = (container, focusableElements) => {
   container.addEventListener('keydown', (event) => {
     // Handle Escape key to exit tutorial
@@ -411,7 +428,13 @@ const setupKeyboardNavigation = (container, focusableElements) => {
   });
 }
 
-// Position the cloned element in the same position as the original
+/**
+ * Positions the cloned element container to match the original element's position and size.
+ * @param {HTMLElement} container - The cloned element container.
+ * @param {HTMLElement} originalElement - The original UI element.
+ * @param {string} position - The tutorial step position (left, center, right).
+ * @private
+ */
 const positionClonedElement = (container, originalElement, position) => {
   const rect = originalElement.getBoundingClientRect();
 
@@ -423,7 +446,12 @@ const positionClonedElement = (container, originalElement, position) => {
   container.style.zIndex = '10002'; // Higher than the overlay
 }
 
-// Update popup position based on the target UI element
+/**
+ * Updates the tutorial popup's position based on the target UI element and step position.
+ * @param {string} position - The tutorial step position (left, center, right).
+ * @param {HTMLElement} targetElement - The target UI element.
+ * @private
+ */
 const updatePopupPosition = (position, targetElement) => {
   // Reset any previous positioning
   tutorialPopup.style.position = 'absolute';
@@ -462,7 +490,11 @@ const updatePopupPosition = (position, targetElement) => {
   }
 }
 
-// Mark tutorial as complete and remove overlay
+/**
+ * Marks the tutorial as complete, removes overlays, and restores focus.
+ * Announces completion to screen readers.
+ * @private
+ */
 const completeTutorial = () => {
   // Mark as seen in localStorage
   localStorage.setItem(TUTORIAL_SEEN_KEY, 'true');
@@ -509,36 +541,30 @@ const completeTutorial = () => {
   }, 300);  
 }
 
-// Reset tutorial status (for testing/development)
+/**
+ * Resets the tutorial completion status in localStorage (for testing/development).
+ */
 export const resetTutorial = () => {
   localStorage.removeItem(TUTORIAL_SEEN_KEY);
 }
 
-// Initialize tutorial
+/**
+ * Initializes the tutorial, optionally forcing it to show via URL parameter.
+ * Shows the welcome screen and then the tutorial.
+ */
 export const initTutorial = () => {
   // Check if we need to force show tutorial via URL parameter
   if (window.location.hash.includes('showTutorial')) {
     resetTutorial();
   }
 
-  // Make sure CSS is loaded
-  loadTutorialStyles();
-
   // Show welcome screen first, then tutorial
   setTimeout(showWelcome, 300); // Increased delay to ensure all UI elements are loaded
 }
 
-// Ensure the tutorial CSS is loaded
-const loadTutorialStyles = () => {
-  // Skip if the stylesheet is already added
-  if (document.querySelector('link[href*="tutorial.css"]')) return;
-
-  // Create link element
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.type = 'text/css';
-  link.href = './assets/modules/tutorial.css';
-
-  // Append to head
-  document.head.appendChild(link);
+/**
+ * Entry point for initializing the tutorial module.
+ */
+export function init() {
+  initTutorial();
 }

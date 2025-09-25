@@ -1,13 +1,30 @@
-// audio.js
+/**
+ * @module audio
+ * @description
+ * Audio playback and Text-to-Speech (TTS) utilities for activities and UI.
+ * Handles audio element management, playback queue, highlighting, controls, and speed.
+ */
 
 import { state, setState } from './state.js';
 import { getCookie, setCookie } from './cookies.js';
-import { updatePlayPauseIcon, deactivateAudioElements, initializeAudioElements } from './ui_utils.js';
+import { 
+    updatePlayPauseIcon, 
+    deactivateAudioElements, 
+    initializeAudioElements,
+    highlightElement,
+    unhighlightElement,
+    unhighlightAllElements
+} from './ui_utils.js';
 import { toggleButtonColor, toggleButtonState } from './utils.js';
-import { toggleEasyReadMode, togglePlayBarSettings, toggleSignLanguageMode } from './interface.js';
+import { togglePlayBarSettings, toggleSignLanguageMode } from './interface.js';
 import { trackToggleEvent } from './analytics.js';
+import { isFeatureEnabled } from '../base.js';
 
-// Constants
+/**
+ * Maps speed class names to playback rates.
+ * @constant
+ * @type {Object}
+ */
 const SPEED_MAPPING = {
     'speed-0-5': '0.5',
     'speed-1': '1',
@@ -19,12 +36,9 @@ let hasUserInteracted = true;
 let activityAudio = null;
 let isProcessingAudio = false;
 
-// Track user interaction
-document.addEventListener('click', () => hasUserInteracted = true);
-document.addEventListener('keydown', () => hasUserInteracted = true);
-
 /**
- * Initialize activity sound effects
+ * Initializes activity audio elements for sound effects.
+ * @returns {Object} activityAudio - Map of sound effect Audio objects.
  */
 export const initializeActivityAudioElements = () => {
     if (!activityAudio) {
@@ -46,7 +60,8 @@ export const initializeActivityAudioElements = () => {
 };
 
 /**
- * Play activity sound effects
+ * Plays a sound effect for activities.
+ * @param {string} soundKey - The key of the sound to play.
  */
 export const playActivitySound = async (soundKey) => {
     if (!activityAudio?.[soundKey]) {
@@ -63,87 +78,86 @@ export const playActivitySound = async (soundKey) => {
 };
 
 /**
- * Gather audio elements from the page
+ * Gathers all audio elements from the page for TTS.
+ * @returns {Array} Array of audio element objects.
  */
 export const gatherAudioElements = () => {
-    console.log('gatherAudioElements called');
-    console.log('state.audioFiles:', Object.keys(state.audioFiles).length, 'files');
-    
+    // Get the current language from state or a global config
+    const currentLanguage = state.currentLanguage || (window.appConfig && window.appConfig.languages && window.appConfig.languages.default) || 'es';
+
+    const audioBasePath = `content/i18n/${currentLanguage}/audio/`;
+
     const elements = Array.from(
         document.querySelectorAll('.container [data-id], .container textarea[data-placeholder-id], .container input[data-placeholder-id]')
-      )
+    )
         .filter(el => {
-          const isNavElement = el.closest('.nav__list') !== null;
-          const isImage = el.tagName.toLowerCase() === 'img';
-    
-          // Exclude images from sequence ONLY if autoplay is on and describe images is off
-          /* if (isImage && !state.describeImagesMode) {
-            return false;
-          } */
-    
-          // Exclude ELI5 sections
-          return !isNavElement && !el.getAttribute('data-id')?.startsWith?.('sectioneli5');
+            const isNavElement = el.closest('.nav__list') !== null;
+            const isImage = el.tagName.toLowerCase() === 'img';
+            // Exclude ELI5 sections
+            return !isNavElement && !el.getAttribute('data-id')?.startsWith?.('sectioneli5');
         })
         .map(el => {
-          const tagName = el.tagName.toLowerCase();
-    
-          // If it's an input or textarea with data-placeholder-id, use that instead of data-id
-          if ((tagName === 'textarea' || tagName === 'input') && el.hasAttribute('data-placeholder-id')) {
-            const placeholderId = el.getAttribute('data-placeholder-id');
-            if (placeholderId && state.audioFiles[placeholderId]) {
-              return {
-                element: el,
-                id: placeholderId,
-                audioSrc: state.audioFiles[placeholderId]
-              };
+            const tagName = el.tagName.toLowerCase();
+
+            // If it's an input or textarea with data-placeholder-id, use that instead of data-id
+            if ((tagName === 'textarea' || tagName === 'input') && el.hasAttribute('data-placeholder-id')) {
+                const placeholderId = el.getAttribute('data-placeholder-id');
+                if (placeholderId && state.audioFiles[placeholderId]) {
+                    return {
+                        element: el,
+                        id: placeholderId,
+                        audioSrc: audioBasePath + state.audioFiles[placeholderId]
+                    };
+                }
+                return null;
             }
-            return null;
-          }
-    
-          // Default logic for everything else
-          const id = el.getAttribute('data-id');
-          let audioSrc = state.audioFiles[id];
-    
-          // If it's an image with a data-aria-id, use that audio instead
-          if (tagName === 'img') {
-            const ariaId = el.getAttribute('data-aria-id');
-            if (ariaId && state.audioFiles[ariaId]) {
-              audioSrc = state.audioFiles[ariaId];
+
+            // Default logic for everything else
+            const id = el.getAttribute('data-id');
+            let audioSrc = state.audioFiles[id] ? audioBasePath + state.audioFiles[id] : undefined;
+
+            // If it's an image with a data-aria-id, use that audio instead
+            if (tagName === 'img') {
+                const ariaId = el.getAttribute('data-aria-id');
+                if (ariaId && state.audioFiles[ariaId]) {
+                    audioSrc = audioBasePath + state.audioFiles[ariaId];
+                }
             }
-          }
-    
-          // For easyReadMode, check the "easyread-" variant of id
-          // but exclude headers and elements in special containers
-          if (state.easyReadMode) {
-            // Check if element is a header
-            const isHeader = el.tagName.toLowerCase().match(/^h[1-6]$/);
-            
-            // Check if element is inside excluded areas
-            const wordCard = el.closest('.word-card');
-            const activityItem = el.closest('[data-activity-item]');
-            const navList = el.closest('.nav__list');
-            const activityText = el.closest('.activity-text');
-            const isExcluded = wordCard !== null || activityItem !== null || 
-                                navList !== null || activityText !== null;
-            
-            // Only use easyread audio if not a header and not in excluded areas
-            if (!isHeader && !isExcluded) {
-              const easyReadAudioId = `easyread-${id}`;
-              if (state.audioFiles.hasOwnProperty(easyReadAudioId)) {
-                audioSrc = state.audioFiles[easyReadAudioId];
-              }
+
+            // For easyReadMode, check the "_easy_read" variant of id
+            // but exclude headers and elements in special containers
+            if (state.easyReadMode) {
+                // Check if element is a header
+                const isHeader = el.tagName.toLowerCase().match(/^h[1-6]$/);
+
+                // Check if element is inside excluded areas
+                const wordCard = el.closest('.word-card');
+                const activityItem = el.closest('[data-activity-item]');
+                const navList = el.closest('.nav__list');
+                const activityText = el.closest('.activity-text');
+                const isExcluded = wordCard !== null || activityItem !== null ||
+                    navList !== null || activityText !== null;
+
+                // Only use easyread audio if not a header and not in excluded areas
+                if (!isHeader && !isExcluded) {
+                    const easyReadAudioId = `${id}_easy_read`;
+                    if (state.audioFiles.hasOwnProperty(easyReadAudioId)) {
+                        audioSrc = audioBasePath + state.audioFiles[easyReadAudioId];
+                    }
+                }
             }
-          }
-    
-          return { element: el, id, audioSrc };
+
+            return { element: el, id, audioSrc };
         })
         .filter(item => item && item.audioSrc);
 
-      console.log('Found', elements.length, 'audio elements');
-      setState('audioElements', elements);
-      return elements;
+    setState('audioElements', elements);
+    return elements;
 };
 
+/**
+ * Stops current audio playback and resets state.
+ */
 export const stopAudio = () => {
     try {
         unhighlightAllElements();
@@ -161,7 +175,7 @@ export const stopAudio = () => {
 };
 
 /**
- * Toggle Play/Pause
+ * Toggles play/pause for TTS audio.
  */
 export const togglePlayPause = () => {
     if (state.isPlaying) {
@@ -175,6 +189,9 @@ export const togglePlayPause = () => {
     }
 };
 
+/**
+ * Plays audio elements sequentially.
+ */
 export const playAudioSequentially = async () => {
     if (isProcessingAudio || !hasUserInteracted) {
         console.log('Audio processing already in progress or waiting for user interaction');
@@ -191,8 +208,7 @@ export const playAudioSequentially = async () => {
 };
 
 /**
- * 
- * Plays a single audio file
+ * Plays the current audio element.
  */
 export const playCurrentAudio = async () => {
     const { currentIndex, audioElements, audioSpeed } = state;
@@ -215,18 +231,17 @@ export const playCurrentAudio = async () => {
 };
 
 /**
- * Process audio queue
+ * Processes the audio queue, playing elements in order.
+ * @private
  */
 const processAudioQueue = async () => {
     const { currentIndex, audioElements, audioSpeed, describeImagesMode, navigationDirection } = state;
 
-    console.log('processAudioQueue called, currentIndex:', currentIndex, 'audioElements.length:', audioElements.length);
-
     if (currentIndex < 0 || currentIndex >= audioElements.length) {
+        console.log(`Audio index: ${state.currentIndex} out of bounds in elements of length ${audioElements.length}`);
         stopAudio();
         state.currentIndex = 0; // Reset index if out of bounds
         state.navigationDirection = 'forward'; // Reset navigation direction
-        console.log('Audio index out of bounds, stopping audio playback.');
         return;
     }
 
@@ -281,7 +296,11 @@ const processAudioQueue = async () => {
 };
 
 /**
- * Play a single audio file with promise
+ * Play a single audio file with promise.
+ * @private
+ * @param {string} src - Audio source URL.
+ * @param {string|number} speed - Playback speed.
+ * @returns {Promise<void>}
  */
 const playAudioWithPromise = (src, speed) => {
     return new Promise((resolve, reject) => {
@@ -290,46 +309,7 @@ const playAudioWithPromise = (src, speed) => {
             return;
         }
 
-        // Normalize audio path for EPUB readers
-        let audioSrc = src;
-        if (audioSrc) {
-            // Handle various path formats for EPUB readers
-            if (audioSrc.startsWith('./')) {
-                // Remove ./ prefix
-                audioSrc = audioSrc.substring(2);
-            }
-            
-            // For relative paths, make them work in both development and packaged environments
-            if (!audioSrc.startsWith('http') && !audioSrc.startsWith('/')) {
-                // Check if we're in a packaged webpub (URL contains .webpub or similar)
-                const isPackaged = window.location.href.includes('.webpub') || 
-                                  window.location.href.includes('thorium') ||
-                                  window.location.protocol === 'thorium:' ||
-                                  !window.location.href.includes('localhost') && !window.location.href.includes('127.0.0.1');
-                
-                if (isPackaged) {
-                    // In packaged environment, use relative paths
-                    if (audioSrc.startsWith('PNLD/')) {
-                        // Remove PNLD/ prefix for packaged environment
-                        audioSrc = audioSrc.substring(5);
-                    }
-                    // Keep as relative path
-                } else {
-                    // In development environment, use absolute paths with PNLD prefix
-                    if (audioSrc.startsWith('PNLD/')) {
-                        // If it already has PNLD/, make it absolute
-                        audioSrc = '/' + audioSrc;
-                    } else {
-                        // Add PNLD/ prefix and make absolute
-                        audioSrc = '/PNLD/' + audioSrc;
-                    }
-                }
-            }
-        }
-        
-        console.log('Loading audio:', audioSrc, 'from original:', src);
-
-        const audio = new Audio(audioSrc);
+        const audio = new Audio(src);
         setState('currentAudio', audio);
         audio.playbackRate = parseFloat(speed);
 
@@ -346,40 +326,8 @@ const playAudioWithPromise = (src, speed) => {
 };
 
 /**
- * UI Element Highlighting
+ * Plays the previous audio element in the sequence.
  */
-export const highlightElement = (element) => {
-    element?.classList.add(
-        'outline',
-        'outline-blue-300',
-        'outline-2',
-        'bg-blue-100',
-        'bg-opacity-30',
-        'text-black',
-        'rounded-lg'
-    );
-};
-
-export const unhighlightElement = (element) => {
-    element?.classList.remove(
-        'outline',
-        'outline-blue-300',
-        'bg-opacity-30',
-        'outline-2',
-        'bg-blue-100',
-        'text-black'
-    );
-    
-};
-
-export const unhighlightAllElements = () => {
-    document.querySelectorAll('.bg-blue-100').forEach(unhighlightElement);
-};
-
-/**
- * Audio Controls
- */
-
 export const playPreviousAudio = () => {
     setState('navigationDirection', 'backward');
     setState('currentIndex', Math.max(0, state.currentIndex - 1));
@@ -388,6 +336,9 @@ export const playPreviousAudio = () => {
     playAudioSequentially();
 };
 
+/**
+ * Plays the next audio element in the sequence.
+ */
 export const playNextAudio = () => {
     setState('navigationDirection', 'forward');
     setState('currentIndex', state.currentIndex + 1);
@@ -397,7 +348,7 @@ export const playNextAudio = () => {
 };
 
 /**
- * Audio Speed Management
+ * Initializes audio speed from cookies and updates UI.
  */
 export const initializeAudioSpeed = () => {
     const savedSpeed = getCookie('audioSpeed');
@@ -408,6 +359,10 @@ export const initializeAudioSpeed = () => {
     }
 };
 
+/**
+ * Changes the audio speed based on user selection.
+ * @param {Event} event - The click event from the speed button.
+ */
 export const changeAudioSpeed = (event) => {
     const button = event.target.closest('.read-aloud-change-speed');
     const speedClass = Array.from(button.classList).find(cls => cls.startsWith('speed-'));
@@ -422,6 +377,11 @@ export const changeAudioSpeed = (event) => {
     togglePlayBarSettings();
 };
 
+/**
+ * Updates the playback speed for current audio elements.
+ * @private
+ * @param {string|number} speed - Playback speed.
+ */
 const updateAudioSpeed = (speed) => {
     if (state.currentAudio) {
         state.currentAudio.playbackRate = parseFloat(speed);
@@ -431,6 +391,11 @@ const updateAudioSpeed = (speed) => {
     }
 };
 
+/**
+ * Updates the speed display in the UI.
+ * @private
+ * @param {string|number} speed - Playback speed.
+ */
 const updateSpeedDisplay = (speed) => {
     const speedClass = Object.entries(SPEED_MAPPING)
         .find(([key, value]) => value === speed)?.[0] || 'speed-1';
@@ -440,6 +405,11 @@ const updateSpeedDisplay = (speed) => {
     }
 };
 
+/**
+ * Updates the speed button styles in the UI.
+ * @private
+ * @param {HTMLElement|string} selectedButton - The selected button or speed value.
+ */
 const updateSpeedButtons = (selectedButton) => {
     document.querySelectorAll('.read-aloud-change-speed').forEach(btn => {
         if (btn === selectedButton) {
@@ -453,7 +423,9 @@ const updateSpeedButtons = (selectedButton) => {
 };
 
 /**
- * Toggle Read Aloud Mode
+ * Toggle Read Aloud mode and updates UI.
+ * @param {Object} [options] - Options for toggling.
+ * @param {boolean} [options.stopCalls=false] - If true, stops related calls.
  */
 export const toggleReadAloud = ({ stopCalls = false } = {}) => {
     stopAudio();
@@ -479,24 +451,23 @@ export const toggleReadAloud = ({ stopCalls = false } = {}) => {
     const ttsOptionsContainer = document.getElementById("tts-options-container");
     const autoplayContainer = document.getElementById("autoplay-container");
     const describeImagesContainer = document.getElementById("describe-images-container");
-    const eli5Container = document.querySelector("#eli5-label")?.closest('.flex.justify-between.items-left');
     const ttsQuickToggleButton = document.getElementById("tts-quick-toggle-button");
 
     if (newState) {
         if (playBar) playBar.classList.remove("hidden");
         if (ttsQuickToggleButton) ttsQuickToggleButton.classList.remove("hidden");
-        if (ttsOptionsContainer) {
+        if ((isFeatureEnabled("autoplay") ||isFeatureEnabled("describeImages")) && ttsOptionsContainer) {
             ttsOptionsContainer.classList.remove("hidden");
-            autoplayContainer?.classList.remove("hidden");
-            describeImagesContainer?.classList.remove("hidden");
+            if (isFeatureEnabled("autoplay")) autoplayContainer?.classList.remove("hidden");
+            if (isFeatureEnabled("describeImages")) describeImagesContainer?.classList.remove("hidden");
         }
     } else {
         if (playBar) playBar.classList.add("hidden");
         //if (ttsQuickToggleButton) ttsQuickToggleButton.classList.add("hidden");
         if (ttsOptionsContainer) {
             ttsOptionsContainer.classList.add("hidden");
-            autoplayContainer?.classList.add("hidden");
-            describeImagesContainer?.classList.add("hidden");
+            if (isFeatureEnabled("autoplay")) autoplayContainer?.classList.add("hidden");
+            if (isFeatureEnabled("describeImages")) describeImagesContainer?.classList.add("hidden");
         }
     }
 
@@ -504,22 +475,17 @@ export const toggleReadAloud = ({ stopCalls = false } = {}) => {
     if (!stopCalls && state.signLanguageMode) {
         toggleSignLanguageMode({ stopCalls: true });
     }
-    /*if (!stopCalls && state.easyReadMode) {
-        toggleEasyReadMode({ stopCalls: true });
-    }*/
 };
 
 /**
- * Initialize event listener for quick toggle TTS button
+ * Initializes the quick toggle TTS button and its event listener.
  */
 export const initializeTtsQuickToggle = () => {
     const ttsQuickToggleButton = document.getElementById("tts-quick-toggle-button");
     
     if (ttsQuickToggleButton) {
-        // Initially hide the button if read aloud is off
-        if (!state.readAloudMode) {
-            //ttsQuickToggleButton.classList.add("hidden");
-        }
+       // Show the ttsQuickToggleButton if the function is called
+        ttsQuickToggleButton.classList.remove("hidden");
         
         // Add click event listener
         ttsQuickToggleButton.addEventListener("click", (e) => {
@@ -527,12 +493,6 @@ export const initializeTtsQuickToggle = () => {
             
             // Toggle read aloud mode
             toggleReadAloud();
-            
-            // Provide visual feedback for the button press
-            ttsQuickToggleButton.classList.add("bg-blue-200");
-            setTimeout(() => {
-                ttsQuickToggleButton.classList.remove("bg-blue-200");
-            }, 300);
         });
     }
 };

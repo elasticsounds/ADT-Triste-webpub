@@ -140,7 +140,7 @@ async function executeMail(activityType) {
       idUser = generarNombre();
       localStorage.setItem("nameUser", idUser);
     }
-    
+
     let htmlContent = "";
 
     switch (activityType) {
@@ -317,7 +317,7 @@ async function executeMail(activityType) {
         return;
     }
 
-    const API_KEY = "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";
+    const API_KEY = "";
 
     const payload = {
       sender: { name: idUser, email: "testmailadtunicef@gmail.com" },

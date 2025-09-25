@@ -1,11 +1,22 @@
+/**
+ * @module utils
+ * @description
+ * Utility functions for activity feedback, button toggles, toast notifications, and activity state management.
+ */
+
 import { state } from './state.js';
 import { setCookie } from './cookies.js';
 import { translateText } from './translations.js';
 import { nextPage } from './navigation.js';
-import { stopAudio, unhighlightAllElements, playActivitySound } from './audio.js';
-import { showResetButtonIfNeeded } from '../activity.js';
+import { playActivitySound } from './audio.js';
 import { trackActivityCompletion } from './analytics.js';
+import { updateResetButtonVisibility } from '../activity.js';
 
+/**
+ * Enum for supported activity types.
+ * @readonly
+ * @enum {string}
+ */
 export const ActivityTypes = Object.freeze({
     MULTIPLE_CHOICE: "activity_multiple_choice",
     FILL_IN_THE_BLANK: "activity_fill_in_the_blank",
@@ -20,6 +31,11 @@ window.utils = {
     provideFeedback: null
 }
 
+/**
+ * Toggles the state of a custom toggle button and updates its visual state.
+ * @param {string} buttonId - The ID of the toggle button element.
+ * @param {boolean|null} [toState=null] - The state to set, or toggles if null.
+ */
 export const toggleButtonState = (buttonId, toState = null) => {
     const button = document.getElementById(buttonId);
     if (button) {
@@ -35,7 +51,11 @@ export const toggleButtonState = (buttonId, toState = null) => {
     }
 };
 
-
+/**
+ * Toggles the color scheme of a button and its icon based on state.
+ * @param {string} buttonId - The ID of the button element.
+ * @param {boolean} newState - The state to apply.
+ */
 export const toggleButtonColor = (buttonId, newState) => {
     const button = document.getElementById(buttonId);
     if (button) {
@@ -58,6 +78,15 @@ export const toggleButtonColor = (buttonId, newState) => {
     }
 };
 
+/**
+ * Updates the submit button and toast notification based on activity result.
+ * Handles correct/incorrect feedback, button text, and toast styling.
+ * @param {boolean} isCorrect - Whether the answer is correct.
+ * @param {string} [buttonText] - The text for the submit button.
+ * @param {string} activityType - The type of activity.
+ * @param {number} [unfilledCount=0] - Number of unfilled fields (for fill-in-the-blank).
+ * @param {Object} [options={}] - Additional options for toast and feedback.
+ */
 export const updateSubmitButtonAndToast = (
     isCorrect,
     buttonText = translateText("next-activity"),
@@ -87,7 +116,7 @@ export const updateSubmitButtonAndToast = (
     submitButton.removeEventListener("click", state.retryHandler);
     submitButton.removeEventListener("click", nextPage);
 
-    showResetButtonIfNeeded();
+    updateResetButtonVisibility();
 
     // Control reset button visibility based on activity type
     if (resetButton) {
@@ -160,6 +189,10 @@ export const updateSubmitButtonAndToast = (
     }
 };
 
+/**
+ * Checks and updates the completion icon for the current activity.
+ * @param {boolean} isCorrect - Whether the activity was completed correctly.
+ */
 export const checkCurrentActivityCompletion = (isCorrect) => {
     const activityId = location.pathname.substring(location.pathname.lastIndexOf("/") + 1).split(".")[0];
     const currentActivityIcon = document.querySelector(`[class*="${activityId}"]`);
@@ -179,6 +212,15 @@ export const checkCurrentActivityCompletion = (isCorrect) => {
     }
 }
 
+/**
+ * Handles incorrect submission feedback, updates button text, and sets up retry/validate handlers.
+ * @param {HTMLElement} submitButton - The submit button element.
+ * @param {HTMLElement} toast - The toast notification element.
+ * @param {string} activityType - The type of activity.
+ * @param {number} unfilledCount - Number of unfilled fields.
+ * @param {Object} [options={}] - Additional options for toast and feedback.
+ * @private
+ */
 const handleIncorrectSubmission = (submitButton, toast, activityType, unfilledCount, options = {}) => {
     if (activityType === ActivityTypes.MULTIPLE_CHOICE) {
         submitButton.textContent = translateText("retry");
@@ -197,6 +239,14 @@ const handleIncorrectSubmission = (submitButton, toast, activityType, unfilledCo
     updateToastForIncorrectSubmission(toast, activityType, unfilledCount, options);
 };
 
+/**
+ * Updates the toast notification for incorrect submissions.
+ * @param {HTMLElement} toast - The toast notification element.
+ * @param {string} activityType - The type of activity.
+ * @param {number} unfilledCount - Number of unfilled fields.
+ * @param {Object} [options={}] - Additional options for toast and feedback.
+ * @private
+ */
 const updateToastForIncorrectSubmission = (toast, activityType, unfilledCount, options = {}) => {
     if (!toast) return;
 
@@ -254,6 +304,13 @@ const updateToastForIncorrectSubmission = (toast, activityType, unfilledCount, o
     }, options.timeout || 6000);
 };
 
+/**
+ * Provides feedback for an activity input element, including ARIA attributes and icons.
+ * @param {HTMLElement} element - The input or option element.
+ * @param {boolean} isCorrect - Whether the answer is correct.
+ * @param {string} correctAnswer - The correct answer (if applicable).
+ * @param {string} activityType - The type of activity.
+ */
 export const provideFeedback = (element, isCorrect, correctAnswer, activityType) => {
     let feedback = document.createElement("span");
     feedback.classList.add(
@@ -292,6 +349,14 @@ const handleFeedbackPlacement = (element, feedback, activityType) => {
     }*/
 };
 
+/**
+ * Updates the feedback content for an element based on activity type and correctness.
+ * @param {HTMLElement} feedback - The feedback element.
+ * @param {boolean} isCorrect - Whether the answer is correct.
+ * @param {string} activityType - The type of activity.
+ * @param {HTMLElement} element - The input or option element.
+ * @private
+ */
 const updateFeedbackContent = (feedback, isCorrect, activityType, element) => {
     feedback.innerText = "";
     feedback.classList.remove(
@@ -311,6 +376,13 @@ const updateFeedbackContent = (feedback, isCorrect, activityType, element) => {
     }
 };
 
+/**
+ * Handles feedback for text input activities (fill-in-the-blank, open-ended, table).
+ * @param {HTMLElement} feedback - The feedback element.
+ * @param {boolean} isCorrect - Whether the answer is correct.
+ * @param {HTMLElement} element - The input element.
+ * @private
+ */
 const handleTextInputFeedback = (feedback, isCorrect, element) => {
     // Remove the feedback span as we'll place the icon directly in the element
     feedback.remove();
@@ -382,6 +454,13 @@ const handleTextInputFeedback = (feedback, isCorrect, element) => {
     element.parentNode.insertBefore(iconElement, element.nextSibling);
 };
 
+/**
+ * Handles feedback for multiple choice activities.
+ * @param {HTMLElement} feedback - The feedback element.
+ * @param {boolean} isCorrect - Whether the answer is correct.
+ * @param {HTMLElement} element - The option element.
+ * @private
+ */
 const handleMultipleChoiceFeedback = (feedback, isCorrect, element) => {
     const label = element.closest(".activity-option");
     if (!label) return;
@@ -399,6 +478,13 @@ const handleMultipleChoiceFeedback = (feedback, isCorrect, element) => {
     }
 };
 
+/**
+ * Updates the UI for a correct multiple choice selection.
+ * @param {HTMLElement} feedback - The feedback element.
+ * @param {HTMLElement|null} mark - The mark element (unused).
+ * @param {HTMLElement} associatedLabel - The label element.
+ * @private
+ */
 const updateForCorrectChoice = (feedback, mark, associatedLabel) => {
     // Remove the feedback span
     feedback.remove();
@@ -425,6 +511,13 @@ const updateForCorrectChoice = (feedback, mark, associatedLabel) => {
     associatedLabel.classList.add("bg-green-100", "border-green-600", "border-2");
 };
 
+/**
+ * Updates the UI for an incorrect multiple choice selection.
+ * @param {HTMLElement} feedback - The feedback element.
+ * @param {HTMLElement|null} mark - The mark element (unused).
+ * @param {HTMLElement} associatedLabel - The label element.
+ * @private
+ */
 const updateForIncorrectChoice = (feedback, mark, associatedLabel) => {
     // Remove the feedback span
     feedback.remove();
@@ -508,6 +601,10 @@ const clearFeedback = () => {
     }
 };
 
+/**
+ * Resets all radio button styling for activities.
+ * @private
+ */
 const resetButtons = () => {
     const allRadioButtons = document.querySelectorAll("input[type='radio']");
     allRadioButtons.forEach(button => {
@@ -516,6 +613,10 @@ const resetButtons = () => {
     });
 };
 
+/**
+ * Resets the submit button and related state for a new attempt.
+ * @private
+ */
 const resetButtonState = () => {
     state.selectedButton = null;
     console.log("Reset selectedButton to null");
@@ -533,9 +634,12 @@ const resetButtonState = () => {
     }
 };
 
-
-// Add any other utility functions you need here...
-
+/**
+ * Sets the style of the toast notification based on type.
+ * @param {HTMLElement} toast - The toast notification element.
+ * @param {string} [type='success'] - The type of toast ('success', 'warning', 'error', etc.).
+ * @private
+ */
 const setToastStyle = (toast, type = 'success') => {
     // First remove all styling classes
     toast.classList.remove(
@@ -560,7 +664,11 @@ const setToastStyle = (toast, type = 'success') => {
     }
 };
 
-// Helper function to add close button to toast
+/**
+ * Adds a close button to the toast notification.
+ * @param {HTMLElement} toast - The toast notification element.
+ * @private
+ */
 const addCloseButtonToToast = (toast) => {
     // Create close button
     const closeButton = document.createElement('button');
@@ -582,7 +690,15 @@ const addCloseButtonToToast = (toast) => {
     toast.appendChild(closeButton);
 };
 
-// Modify your toast setup function to use relative positioning
+/**
+ * Sets up the toast notification with emoji, message, and optional close button.
+ * @param {HTMLElement} toast - The toast notification element.
+ * @param {string} type - The type of toast ('success', 'warning', 'error', etc.).
+ * @param {string} emoji - The emoji to display.
+ * @param {string} message - The message to display.
+ * @param {boolean} [showCloseButton=true] - Whether to show the close button.
+ * @private
+ */
 const setupToast = (toast, type = 'success', emoji, message, showCloseButton = true) => {
     // Clear existing content
     toast.innerHTML = '';
@@ -615,7 +731,10 @@ const setupToast = (toast, type = 'success', emoji, message, showCloseButton = t
     }
 };
 
-// Set up click-outside functionality for toast dismissal
+/**
+ * Sets up click-outside functionality for toast dismissal.
+ * @private
+ */
 document.addEventListener('DOMContentLoaded', () => {
     const toast = document.getElementById('toast');
     if (!toast) return;

@@ -6,33 +6,36 @@
         <div class="container mx-auto relative flex items-center justify-center flex-1">
             <!-- Submit + Reset button -->
             <div class="absolute right-0 flex flex-row-reverse gap-2 scale-90 sm:scale-100">
-                <button aria-label="Enviar"
+                <button aria-label="Submit"
                     class="mr-0 lg:mr-12 px-4 py-2 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-                    id="submit-button" type="button" data-id="submit-text">Submit
+                    id="submit-button" type="button" data-id="submit-text" data-aria-id="submit-text">Submit
                 </button>
                 <button aria-label="Reset"
                     class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg shadow-md hover:bg-blue-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-                    id="reset-button" type="button" data-id="reset"><i class="fa fa-refresh"></i>
+                    id="reset-button" type="button" data-aria-id="reset-text"><i class="fa fa-refresh"></i>
                 </button>
-                
+
             </div>
 
-            <!-- Centered navigation buttons (back, forward, and page number)
-            <div class="scale-90 sm:scale-100 absolute left-20 sm:left-1/2 mx-auto transform -translate-x-1/2 flex flex-row-reverse items-center bg-white border border-gray-300 rounded-2xl shadow-md" id="back-forward-buttons">
-                <button id="forward-button" aria-label="Siguiente página" class="text-2xl no-underline text-gray-800 px-4 py-2"
-                    type="button"><i class="fas fa-chevron-right"></i>
+            <!-- Centered navigation buttons (back, forward, and page number) -->
+            <div class="scale-90 sm:scale-100 absolute left-20 sm:left-1/2 mx-auto transform -translate-x-1/2 flex flex-row-reverse items-center bg-white border border-gray-300 rounded-2xl shadow-md"
+                id="back-forward-buttons">
+                <button id="forward-button" aria-label="Next page" data-aria-id="next-page"
+                    class="text-2xl no-underline text-gray-800 px-4 py-2" type="button"><i
+                        class="fas fa-chevron-right"></i>
                 </button>
                 <span id="page-section-id"
                     class="align-text-bottom no-underline text-gray-800 px-4 py-2 text-2xl border-r border-gray-300"></span>
-                <button id="back-button" aria-label="Página anterior"
-                    class="text-2xl no-underline text-gray-800 px-4 py-2 border-r border-gray-300" type="button"
-                    ><i class="fas fa-chevron-left"></i>
+                <button id="back-button" aria-label="Previous page" data-aria-id="previous-page"
+                    class="text-2xl no-underline text-gray-800 px-4 py-2 border-r border-gray-300" type="button"><i
+                        class="fas fa-chevron-left"></i>
                 </button>
-            </div> -->
+            </div>
         </div>
 
         <!-- Left button (hamburger menu) - outside container -->
-        <button id="nav-popup" aria-controls="navPopup" aria-expanded="false" aria-label="Menú de índice de contenido"
+        <button id="nav-popup" aria-controls="navPopup" aria-expanded="false" aria-label="Navigation menu"
+            data-aria-id="nav-label"
             class="nav__toggle px-4 py-2 bg-white text-gray-800 rounded-lg shadow-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-opacity-50 aria-expanded:bg-blue-700 aria-expanded:text-white scale-90 sm:scale-100"
             type="button">
             <i aria-hidden="true" class="fas fa-list"></i>
@@ -41,14 +44,15 @@
 </div>
 
 <!-- Button to quick toggle TTS -->
-<button id="tts-quick-toggle-button" aria-label="Activar texto a voz" aria-expanded="false" aria-controls="eli5-content"
+<button id="tts-quick-toggle-button" aria-label="Activate text to speech" aria-expanded="false"
+    data-aria-id="activate-tts-label"
     class="fixed bottom-20 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-100">
     <i class="fa-solid fa-volume-high text-2xl text-gray-600"></i>
 </button>
 
 <!-- New floating play bar -->
 <div id="play-bar"
-    class="z--1 fixed bottom-16 right-20 bg-gray-100 rounded-lg shadow-lg mb-3 py-0 px-2 flex items-center space-x-6 border border-gray-200">
+    class="z--1 fixed bottom-16 right-20 bg-gray-100 rounded-lg shadow-lg mb-3 py-0 px-2 flex items-center space-x-6 border border-gray-200 hidden">
     <!-- Settings Panel (hidden by default) -->
     <div class="opacity-0 h-0 pointer-events-none absolute bottom-full right-0 bg-[#083149] rounded-lg mb-2 w-32"
         id="read-aloud-settings">
@@ -82,19 +86,20 @@
 
     <!-- Controls -->
     <button type="button" id="audio-previous" class="text-gray-700 hover:text-gray-900"
-        aria-label="Go to previous audio">
+        aria-label="Go to previous audio" data-aria-id="previous-audio">
         <i class="fas fa-backward-step text-lg"></i>
     </button>
 
     <!-- Play/Pause button with circle -->
     <button id="play-pause-button"
         class="bg-white rounded-full p-3 shadow-md w-12 h-12 flex items-center justify-center text-gray-700 hover:text-gray-900"
-        aria-label="Activar texto a voz">
+        aria-label="Activate text to speech">
         <i class="fas fa-play text-xl ml-1" id="read-aloud-play-icon"></i>
         <i class="fas fa-pause text-xl hidden" id="read-aloud-pause-icon"></i>
     </button>
 
-    <button type="button" id="audio-next" class="text-gray-700 hover:text-gray-900" aria-label="Go to next audio">
+    <button type="button" id="audio-next" class="text-gray-700 hover:text-gray-900" aria-label="Go to next audio"
+        data-aria-id="next-audio">
         <i class="fas fa-forward-step text-lg"></i>
     </button>
 
@@ -105,18 +110,21 @@
 </div>
 
 <!-- Button to quick toggle SL Video -->
-<button id="sl-quick-toggle-button" aria-label="Botón de activación de lengua de señas" aria-expanded="false"
-    class="fixed bottom-36 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-100">
+<button id="sl-quick-toggle-button" aria-label="Sign language quick toggle button" aria-expanded="false"
+    data-aria-id="sign-language-quick-toggle-label"
+    class="fixed bottom-36 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-100 hidden">
     <i class="fas fa-sign-language text-2xl text-gray-600"></i>
 </button>
 
 <!-- Video Container -->
-<div id="sign-language-video" class="fixed bottom-16 right-20 w-80 h-48 bg-black rounded-lg shadow-lg overflow-hidden z--1 hidden">
+<div id="sign-language-video"
+    class="fixed bottom-16 right-20 w-80 h-48 bg-black rounded-lg shadow-lg overflow-hidden z--1 hidden">
 </div>
 
 <!-- Button to show AI explain me explanation -->
 <button id="explain-me-button" aria-label="AI Explain Me Explanation" aria-expanded="false" aria-controls="eli5-content"
-    class="fixed bottom-[272px] right-4 w-12 h-12 flex items-center justify-center rounded-full bg-yellow-100 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-100">
+    data-aria-id="eli5-aria-label"
+    class="fixed bottom-[272px] right-4 w-12 h-12 flex items-center justify-center rounded-full bg-yellow-100 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-100 hidden">
     <i class="fa-solid fa-wand-magic-sparkles text-2xl text-yellow-600"></i>
 </button>
 
@@ -124,19 +132,21 @@
 <div id="eli5-content"
     class="fixed bottom-32 right-12 bg-white border border-gray-300 rounded-lg shadow-lg p-4 w-4/5 lg:w-1/2 hidden z-50">
     <div class="flex justify-between items-center mb-2">
-        <h3 class="text-xl font-bold sr-only">Explícamelo</h3>
+        <h3 class="text-xl font-bold sr-only" data-id="eli5-label">Explain to me</h3>
         <h3 class="text-4xl font-bold rounded-full bg-yellow-100 w-16 h-16 flex items-center justify-center">✨</h3>
-        <button id="close-eli5-content" aria-label="Cerrar explicación" class="text-gray-700 text-xl">
+        <button id="close-eli5-content" aria-label="Close explanation" class="text-gray-700 text-xl"
+            data-aria-id="eli5-close-label">
             <i class="fas fa-times"></i>
         </button>
     </div>
-    <div class="text-left mt-4 text-lg" id="eli5-content-text">
-        No hay explicación disponible.
+    <div class="text-left mt-4 text-lg" id="eli5-content-text" data-id="eli5-no-content">
+        No explanation available.
     </div>
 </div>
 
 <!-- Button to show notepad -->
-<button id="notepad-button" aria-label="Abrir notas" aria-expanded="false" aria-controls="notepad-content"
+<button id="notepad-button" aria-label="Open the notepad" aria-expanded="false" aria-controls="notepad-content"
+    data-aria-id="notepad-open-label"
     class="fixed bottom-52 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-100">
     <i class="fas fa-pencil-alt text-2xl text-gray-600"></i>
 </button>
@@ -145,27 +155,29 @@
 <div id="notepad-content"
     class="fixed bottom-32 right-12 bg-white border border-gray-300 rounded-lg shadow-lg p-4 w-4/5 md:w-1/2 lg:w-1/3 hidden z-50">
     <div class="flex justify-between items-center mb-4">
-        <h3 class="text-xl font-bold"><i class="fas fa-pencil-alt mr-2 text-blue-600"></i>Notas</h3>
+        <h3 class="text-xl font-bold"><i class="fas fa-pencil-alt mr-2 text-blue-600"></i><span
+                data-id="notepad-label">Notepad</span></h3>
         <div class="flex gap-2">
-            <button id="save-notepad" aria-label="Guardar notas" class="text-gray-700 text-xl bg-blue-100 hover:bg-blue-200 p-2 rounded-lg"></button>
-                <i class="fas fa-save"></i>
+            <button id="save-notepad" aria-label="Save notes" data-aria-id="notepad-save-button"
+                class="text-gray-700 text-xl bg-blue-100 hover:bg-blue-200 p-2 rounded-lg"></button>
+            <i class="fas fa-save"></i>
             </button>
-            <button id="close-notepad" aria-label="Cerrar notas" class="text-gray-700 text-xl">
+            <button id="close-notepad" aria-label="Close notepad" class="text-gray-700 text-xl"
+                data-aria-id="notepad-close-label">
                 <i class="fas fa-times"></i>
             </button>
         </div>
     </div>
-    <textarea 
-        id="notepad-textarea" 
+    <textarea id="notepad-textarea"
         class="w-full h-64 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-        placeholder="Escribe tus notas aquí..."></textarea>
+        placeholder="Write your notes here..." data-placeholder-id="notepad-placeholder"></textarea>
     <div id="notepad-save-status" class="mt-2 text-green-600 opacity-0 transition-opacity duration-500"></div>
 </div>
 
 <!-- Smart Utility Sidebar -->
 <div id="keyboard-shortcuts-announcement" class="sr-only" role="status" aria-live="polite"></div>
-<aside id="sidebar" role="complementary" aria-hidden="true" inert 
-    class="z-999 w-96 bg-white shadow-lg border-l border-gray-300 fixed right-0 top-0 opacity-0 pointer-events-none rounded-lg min-h-0 flex flex-col">
+<aside id="sidebar" role="complementary" aria-hidden="true" inert
+    class="z-60 w-96 bg-white shadow-lg border-l border-gray-300 fixed right-0 top-0 transition-transform transform translate-x-full hidden rounded-lg min-h-0 flex flex-col">
     <div id="sidebar-content" class="max-h-[calc(100vh-5rem)] flex-shrink-0">
         <!-- Fixed Header -->
         <div class="p-4 relative z-50">
@@ -174,7 +186,6 @@
                     <!-- <i class="fas fa-universal-access mr-2 mt-2"></i> -->
                     <span data-id="sidebar-title">Accessible AI</span>
                 </h3>
-                <!--<button id="close-sidebar" aria-label="Close the sidebar" type="button" class="text-gray-700 text-xl"><i class="fas fa-close"></i></button>-->
             </div>
         </div>
         <!-- Tab Navigation -->
@@ -193,7 +204,7 @@
                 <div class="flex justify-between items-left">
                     <button
                         class="flex items-center cursor-pointer mb-4 md:mb-0 w-full focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-opacity-50 rounded-lg p-0"
-                        id="toggle-easy-read-button" type="button" aria-checked="false" role="switch"
+                        id="toggle-easy-read" type="button" aria-checked="false" role="switch"
                         aria-labelledby="easy-read-label">
                         <span class="text-xl text-left m-4 ml-0 sidebar-item flex-grow" id="easy-read-label"
                             data-id="easy-read-label">Easy Read</span>
@@ -275,11 +286,11 @@
                         </div>
                     </button>
                 </div>
-                <div id="eli5-container" class="flex justify-between items-left border-t border-gray-300">
+                <div id="eli5-container" class="flex justify-between items-left border-t border-gray-300 hidden">
                     <button
                         class="flex items-center cursor-pointer mb-4 md:mb-0 w-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-opacity-50 rounded-lg p-0"
                         id="toggle-eli5" type="button" role="switch" aria-checked="false" aria-labelledby="eli5-label"
-                        aria-description="Usa la tecla de flecha hacia abajo para acceder al contenido de Explícamelo.">
+                        aria-description="Use the down arrow key to access the Explain Me content.">
                         <span class="text-xl text-left m-4 ml-0 sidebar-item flex-grow" id="eli5-label"
                             data-id="eli5-label">Explícamelo</span>
                         <div class="relative">
@@ -290,22 +301,7 @@
                         </div>
                     </button>
                 </div>
-                <!-- <div id="notepad-container" class="flex justify-between items-left border-t border-gray-300">
-                    <button
-                        class="flex items-center cursor-pointer mb-4 md:mb-0 w-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-opacity-50 rounded-lg p-0"
-                        id="toggle-notepad" type="button" role="switch" aria-checked="false" aria-labelledby="notepad-label"
-                        aria-description="Use the down arrow-key to access the notepage content.">
-                        <span class="text-xl text-left m-4 ml-0 sidebar-item flex-grow" id="notepad-label"
-                            data-id="notepad-label">Notepad</span>
-                        <div class="relative">
-                            <div class="block w-12 h-7 rounded-full transition-colors duration-200 ease-in-out bg-gray-400"
-                                id="toggle-background"></div>
-                            <div class="dot absolute left-1 top-1 bg-white w-5 h-5 rounded-full transition-transform duration-200 ease-in-out transform"
-                                id="toggle-dot"></div>
-                        </div>
-                    </button>
-                </div> -->
-                <div class="flex justify-between items-left border-t border-gray-300">
+                <div class="flex justify-between items-left border-t border-gray-300 hidden">
                     <button
                         class="flex items-center cursor-pointer mb-4 md:mb-0 w-full focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-opacity-50 rounded-lg p-0"
                         id="glossary-button" type="button" aria-labelledby="glossary-label">
@@ -334,20 +330,19 @@
                 <div class="flex justify-between items-left">
                     <button
                         class="flex items-center cursor-pointer mb-4 md:mb-0 w-full focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-opacity-50 rounded-lg p-0"
-                        id="toggle-state" type="button" aria-checked="true" role="switch"
-                        aria-labelledby="state-label">
+                        id="toggle-state" type="button" aria-checked="true" role="switch" aria-labelledby="state-label">
                         <span class="text-xl text-left m-4 ml-0 sidebar-item flex-grow" id="state-label"
                             data-id="state-label">Hide Menus</span>
                         <div class="relative">
                             <div class="block w-12 h-7 rounded-full transition-colors duration-200 ease-in-out bg-gray-400"
-                            id="toggle-background"></div>
+                                id="toggle-background"></div>
                             <div class="dot absolute left-1 top-1 bg-white w-5 h-5 rounded-full transition-transform duration-200 ease-in-out transform"
-                            id="toggle-dot"></div>
+                                id="toggle-dot"></div>
                         </div>
                     </button>
                 </div>
 
-                <div class="flex justify-between items-center text-right">
+                <div id="character-profile-row" class="flex justify-between items-center text-right hidden">
                     <div>
                         <h3 class="text-xl text-left m-4 ml-0 sidebar-item" id="username-label"
                             data-id="username-label">Username</h3>
@@ -357,7 +352,8 @@
                             <p id="settings-character-name" class="font-bold text-xl text-green-700"></p>
                             <p class="text-xs text-gray-500">ID: <span id="student-id" class="font-mono"></span></p>
                         </div>
-                        <span id="settings-character-emoji" class="text-4xl text-right" role="img" aria-label="Emoji del perfil"></span>
+                        <span id="settings-character-emoji" class="text-4xl text-right" role="img"
+                            aria-label="Profile emoji" data-aria-id="character-profile-emoji"></span>
                     </div>
                 </div>
             </div>
@@ -416,7 +412,8 @@
             <div id="book-content" class="tab-content hidden h-full flex flex-col">
                 <!-- Filter input -->
                 <div class="p-4 flex-shrink-0">
-                    <input type="text" id="filter-input" class="w-full p-2 border border-gray-300 rounded-md pr-10 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-opacity-50"
+                    <input type="text" id="filter-input"
+                        class="w-full p-2 border border-gray-300 rounded-md pr-10 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-opacity-50"
                         data-placeholder-id="filter-terms" placeholder="Filter terms..." autocomplete="off"
                         name="filter-input">
                 </div>
@@ -429,29 +426,33 @@
     <!-- Glossary term details container -->
     <div id="glossary-term-details" class="hidden max-h-[calc(100vh-5rem)] flex-shrink-0">
         <div class="p-4 relative z-50">
-            <button id="close-glossary-term-details" class="absolute top-0 left-0 p-4 rounded-lg text-gray-500 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-opacity-50">
+            <button id="close-glossary-term-details"
+                class="absolute top-0 left-0 p-4 rounded-lg text-gray-500 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-opacity-50">
                 <i class="fas fa-chevron-left text-xl"></i>
             </button>
             <!-- Make the content area focusable and navigable -->
             <div id="glossary-term-content"
                 class="mt-12 p-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 rounded-lg"
-                tabindex="0" role="region" aria-label="Detalles del término del glosario"></div>
+                tabindex="0" role="region" aria-label="Glossary term details" data-aria-id="glossary-term-details">
             </div>
         </div>
+    </div>
     </div>
 </aside>
 
 <!-- Pop-up toast -->
-<div id="toast" class="fixed top-10 left-1/2 transform -translate-x-1/2 px-8 py-4 min-h-[60px] rounded-lg shadow-lg hidden z-60 bg-white border border-gray-100 flex items-center gap-3" role="alert" aria-live="assertive">
-<p class="text-gray-800 font-medium">¡Lo lograste! ¡Intenta la siguiente actividad!</p>
+<div id="toast"
+    class="fixed top-10 left-1/2 transform -translate-x-1/2 px-8 py-4 min-h-[60px] rounded-lg shadow-lg hidden z-50 bg-white border border-gray-100 flex items-center gap-3"
+    role="alert" aria-live="assertive">
+    <p class="text-gray-800 font-medium" data-id="success-try-next-activity">Great job! Try the next activity!</p>
 </div>
 
-<span id="sidebar-label" class="sr-only">Menú de accesibilidad</span>
+<span id="sidebar-label" class="sr-only" data-id="sidebar-title">Accesibility menu</span>
 
 <!-- Floating AI sidebar toggle button -->
-<button id="open-sidebar" aria-label="Menú de accesibilidad" aria-expanded="false"   
-aria-controls="sidebar" aria-labelledby="sidebar-label"
-    class="fixed top-2 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-white hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-60">
+<button id="open-sidebar" aria-label="Accesibility menu" aria-expanded="false" aria-controls="sidebar"
+    aria-labelledby="sidebar-label" data-aria-id="sidebar-title"
+    class="fixed top-2 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-white hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-blue-500 shadow-lg transition-all duration-200 z-50">
     <i class="fa fa-universal-access text-4xl text-gray-800"></i>
 </button>
 

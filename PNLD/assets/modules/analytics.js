@@ -1,18 +1,7 @@
 /**
- * Analytics module for ADT educational platform
+ * Matomo Analytics module for ADT educational platform
  * Handles initialization and tracking of user interactions
  */
-
-/**
- * Check if we're running in an EPUB reader environment where analytics should be disabled
- */
-const isEpubEnvironment = () => {
-  return typeof navigator !== 'undefined' && 
-         (navigator.userAgent.includes('thorium') || 
-          navigator.userAgent.includes('epub') ||
-          !navigator.cookieEnabled ||
-          window.location.protocol === 'file:');
-};
 
 // Configuration object for Matomo
 const matomoConfig = {
@@ -26,12 +15,6 @@ const matomoConfig = {
  * @param {Object} config - Optional configuration to override defaults
  */
 export const initMatomo = (config = {}) => {
-  // Disable analytics in EPUB readers where cookies don't work
-  if (isEpubEnvironment()) {
-    console.log('Analytics disabled - EPUB reader environment detected');
-    return;
-  }
-  
   // Merge default config with provided options
   const finalConfig = { ...matomoConfig, ...config };
   
@@ -69,11 +52,6 @@ export const initMatomo = (config = {}) => {
  * @param {number} value - Event value (optional)
  */
 export const trackEvent = (category, action, name = null, value = null) => {
-  // Skip tracking in EPUB readers
-  if (isEpubEnvironment()) {
-    return;
-  }
-  
   if (window._paq) {
     window._paq.push(['trackEvent', category, action, name, value]);
   } else {

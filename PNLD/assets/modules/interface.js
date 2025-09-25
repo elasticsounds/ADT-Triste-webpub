@@ -1,12 +1,16 @@
-import { playPreviousAudio, playNextAudio, togglePlayPause, stopAudio, toggleReadAloud } from './audio.js';
+/**
+ * @module interface
+ * @description
+ * UI logic for navigation, sidebar, glossary, language switching, accessibility, and layout adjustments.
+ */
+import { stopAudio, toggleReadAloud } from './audio.js';
 import { getCookie, setCookie } from "./cookies.js";
 import { showErrorToast } from "./error_utils.js";
 import { setState, state } from "./state.js";
 import { fetchTranslations, translateText } from "./translations.js";
 import { toggleButtonState, toggleButtonColor } from "./utils.js";
-import { setNavState } from "./navigation.js";
 import { populateGlossaryTerms } from './ui_utils.js';
-import { stopSLVideo, startSLVideo, loadCurrentSLVideo, toggleBottomContainer } from './video.js';
+import { stopSLVideo, startSLVideo, toggleBottomContainer } from './video.js';
 // Replace previous zoom imports with the new controller functions
 import {
   setNativeZoom,
@@ -18,6 +22,7 @@ import {
   createZoomControls
 } from './browser_zoom_controller.js';
 import { trackToggleEvent } from './analytics.js';
+import { toggleNav } from './navigation.js';
 
 
 let glossaryTerms = {};
@@ -27,47 +32,39 @@ let interfaceCache = {
   sidebarState: null,
 };
 
+/**
+ * Returns the cached sidebar HTML.
+ * @returns {string|null} The cached sidebar HTML or null if not cached.
+ */
 export const getCachedInterface = () => interfaceCache.interface;
+
+/**
+ * Returns the cached navigation HTML.
+ * @returns {string|null} The cached navigation HTML or null if not cached.
+ */
 export const getCachedNavigation = () => interfaceCache.navigation;
 
+/**
+ * Initializes the sidebar, applies saved state, and attaches listeners.
+ * Adds styling and restores open/closed state from cookies.
+ */
 export const initializeSidebar = () => {
   const sidebar = document.getElementById("sidebar");
-  const toggleButton = document.getElementById("open-sidebar");
-
-  //if (!sidebar) return;
+  if (!sidebar) return;
 
   // Load saved sidebar state
   const savedState = getCookie("sidebarState");
   const stateMode = getCookie("stateMode") === "true";
   const isOpen = savedState === "open";
 
+  // Apply initial state
   if (!stateMode) {
-    // Use opacity instead of hidden and translate-x-full
-    if (isOpen) {
-      sidebar.classList.remove("opacity-0");
-      sidebar.classList.remove("pointer-events-none");
-    } else {
-      sidebar.classList.add("opacity-0");
-      sidebar.classList.add("pointer-events-none");
-    }
-    sidebar.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    if (isOpen) {
-      sidebar.removeAttribute("inert");
-      sidebar.removeAttribute("aria-hidden");
-    } else {
-      sidebar.setAttribute("inert", "");
-      sidebar.setAttribute("aria-hidden", "true");
-    }
-    toggleButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    interfaceCache.sidebarState = isOpen;
-    state.sideBarActive = isOpen;
-    adjustLayout();
+    setSidebarVisibility(isOpen);
   }
 
   // Ensure proper styling
   sidebar.classList.add(
     "fixed",
-    //"right-2",
     "top-2",
     "w-80",
     "bg-white",
@@ -79,15 +76,18 @@ export const initializeSidebar = () => {
     "ease-in-out",
     "overflow-y-auto"
   );
-
   attachSidebarListeners();
 };
 
+/**
+ * Initializes the navigation popup and applies saved state.
+ * Restores open/closed state from cookies.
+ */
 export const initializeNavigation = () => {
   const navPopup = document.getElementById("navPopup");
   if (!navPopup) return;
 
-  // Load saved sidebar state
+  // Load saved navigation state
   const savedState = getCookie("navState");
   const stateMode = getCookie("stateMode") === "true";
   const isOpen = savedState === "open";
@@ -95,20 +95,15 @@ export const initializeNavigation = () => {
   // Apply initial state
   if (!stateMode) {
     if (isOpen) {
-      navPopup.setAttribute("aria-expanded", "true");
-      navPopup.removeAttribute("inert");
-    } else {
-      navPopup.setAttribute("aria-expanded", "false");
-      navPopup.setAttribute("inert", "");
+      toggleNav(isOpen);
     }
-    // Save current state
-    interfaceCache.navigation = isOpen;
-
-    // Ensure proper styling
-    setNavState(isOpen);
   }
 };
 
+/**
+ * Attaches listeners to the sidebar for state persistence.
+ * @private
+ */
 const attachSidebarListeners = () => {
   // Save sidebar state before page unload
   window.addEventListener("beforeunload", () => {
@@ -117,6 +112,11 @@ const attachSidebarListeners = () => {
   });
 };
 
+/**
+ * Initializes the language dropdown, populates options, and sets current language.
+ * Retries initialization if the dropdown is not found immediately.
+ * @returns {Promise<boolean>} Resolves true if successful, false otherwise.
+ */
 export const initializeLanguageDropdown = async () => {
   try {
     // Maximum retry attempts
@@ -142,19 +142,22 @@ export const initializeLanguageDropdown = async () => {
       const metaTag = document.querySelector('meta[name="available-languages"]');
       const languages = metaTag ? metaTag.getAttribute("content")?.split(",") : ["es", "en"];
 
-      // Add options for each language
-      languages.forEach(lang => {
-        const option = document.createElement("option");
-        option.value = lang;
-        option.textContent = lang.toUpperCase();
-        dropdown.appendChild(option);
-      });
-
-      // Set current language
+      // Set current language before adding options
       const currentLang = state.currentLanguage ||
         getCookie("currentLanguage") ||
         document.documentElement.lang ||
         "es";
+
+      // Add options for each language, marking currentLang as selected
+      languages.forEach(lang => {
+        const option = document.createElement("option");
+        option.value = lang;
+        option.textContent = lang.toUpperCase();
+        if (lang === currentLang) {
+          option.selected = true;
+        }
+        dropdown.appendChild(option);
+      });
 
       dropdown.value = currentLang;
       setState("currentLanguage", currentLang);
@@ -185,7 +188,8 @@ export const initializeLanguageDropdown = async () => {
         'bg-white',
         'text-gray-700'
       );
-
+      // Update the HTML lang attribute to match the selected language
+      document.documentElement.lang = currentLang;
       return true;
     };
 
@@ -197,35 +201,16 @@ export const initializeLanguageDropdown = async () => {
   }
 };
 
-const populateDropdown = (dropdown, languages) => {
-  languages.forEach((lang) => {
-    const option = document.createElement("option");
-    option.value = lang;
-    option.textContent = lang; // We'll update this with translations later
-    dropdown.appendChild(option);
-  });
-};
-
+/**
+ * Updates the page number display based on meta tags.
+ * Handles special cases for sectioned and non-sectioned pages.
+ */
 export const updatePageNumber = () => {
-  console.log('🔍 Looking for page section meta tag...');
   const pageSectionMetaTag = document.querySelector('meta[name="page-section-id"]');
-  console.log('🔍 Meta tag found:', !!pageSectionMetaTag);
-  console.log('🔍 Meta tag content:', pageSectionMetaTag?.getAttribute('content'));
   const pageElement = document.getElementById('page-section-id');
-  console.log('🔍 Page element found:', !!pageElement);
-  
-  // Log all elements with id containing "page"
-  console.log('🔍 All elements with ids containing "page":', Array.from(document.querySelectorAll('[id*="page"]')).map(el => el.id));
-  
-  // Try to set currentPage regardless of whether pageElement exists
-  const pageContent = pageSectionMetaTag?.getAttribute('content') || '0';
-  state.currentPage = pageContent;
-  console.log('🔍 state.currentPage set to:', state.currentPage);
-  
-  if (!pageElement) {
-    console.log('⚠️ Page element not found, but continuing with currentPage:', state.currentPage);
-    return;
-  }
+
+  if (!pageElement) return;
+  state.currentPage = pageSectionMetaTag?.getAttribute('content') || '0';
 
   // Default to page 0 if no meta tag is found
   if (!pageSectionMetaTag) {
@@ -258,52 +243,31 @@ export const updatePageNumber = () => {
   pageElement.innerHTML = humanReadablePage;
 };
 
+/**
+ * Updates the page number display based on meta tags.
+ * Handles special cases for sectioned and non-sectioned pages.
+ */
 export const toggleSidebar = () => {
   const sidebar = document.getElementById("sidebar");
-  const openSidebarBtn = document.getElementById("open-sidebar");
-  if (!sidebar || !openSidebarBtn) return;
+  if (!sidebar) return;
 
-  const isOpen = !sidebar.classList.contains("opacity-0");
+  // Determine current state
+  const isCurrentlyOpen = !sidebar.classList.contains("translate-x-full");
 
-  if (isOpen) {
-    // Closing: hide with opacity
-    sidebar.classList.add("opacity-0");
-    sidebar.classList.add("pointer-events-none");
-  } else {
-    // Opening: show with opacity
-    sidebar.classList.remove("opacity-0");
-    sidebar.classList.remove("pointer-events-none");
-  }
+  // Toggle to opposite state
+  setSidebarVisibility(!isCurrentlyOpen);
 
-  // Update state and accessibility
-  interfaceCache.sidebarState = !isOpen;
-  state.sideBarActive = !isOpen;
+  // Update state
+  state.sideBarActive = !isCurrentlyOpen;
+
+  // Adjust layout
   adjustLayout();
-  sidebar.setAttribute("aria-hidden", isOpen ? "true" : "false");
-  openSidebarBtn.setAttribute("aria-expanded", (!isOpen).toString());
-  if (isOpen) {
-    sidebar.setAttribute("inert", "");
-  } else {
-    sidebar.removeAttribute("inert");
-    // Move focus to first focusable item in sidebar
-    const firstFocusable = sidebar.querySelector(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    );
-    if (firstFocusable) {
-      firstFocusable.focus();
-    }
-  }
-  setCookie("sidebarState", !isOpen ? "open" : "closed", 7);
-
-  // If zoomed, re-apply zoom to keep sidebar properly positioned
-  const currentZoom = getCurrentZoom();
-  if (currentZoom !== 1) {
-    setTimeout(() => {
-      setNativeZoom(currentZoom);
-    }, 50);
-  }
 };
 
+/**
+ * Adjusts layout for sidebar, navigation, and submit button based on state.
+ * Applies/removes Tailwind classes to main content and navigation elements.
+ */
 export const adjustLayout = () => {
   const submitButtonContainer = document.querySelector(".fixed.bottom-0 .container .absolute");
   const navButtons = document.getElementById("back-forward-buttons");
@@ -368,6 +332,10 @@ export const adjustLayout = () => {
   }
 };
 
+/**
+ * Caches the current sidebar and navigation HTML.
+ * Stores them in the interfaceCache object.
+ */
 export const cacheInterfaceElements = () => {
   try {
     const sidebar = document.getElementById("sidebar");
@@ -384,6 +352,10 @@ export const cacheInterfaceElements = () => {
   }
 };
 
+/**
+ * Restores cached sidebar and navigation HTML.
+ * @returns {boolean} True if successful, false otherwise.
+ */
 export const restoreInterfaceElements = () => {
   try {
     if (interfaceCache.interface) {
@@ -405,6 +377,13 @@ export const restoreInterfaceElements = () => {
   }
 };
 
+/**
+ * Handles sidebar accessibility attributes and focus.
+ * Sets aria-hidden and tabindex based on sidebar state.
+ * @private
+ * @param {HTMLElement} openSidebar - Sidebar toggle button.
+ * @param {HTMLElement} languageDropdown - Language dropdown element.
+ */
 const handleSidebarAccessibility = (openSidebar, languageDropdown) => {
   const elements = ["close-sidebar", "language-dropdown", "sidebar"];
 
@@ -426,6 +405,10 @@ const handleSidebarAccessibility = (openSidebar, languageDropdown) => {
   });
 };
 
+/**
+ * Switches the UI language, updates state, cookies, and translations.
+ * Also updates glossary highlights if glossary mode is active.
+ */
 export const switchLanguage = async () => {
   try {
     const dropdown = document.getElementById("language-dropdown");
@@ -469,20 +452,16 @@ export const switchLanguage = async () => {
   }
 };
 
+/**
+ * Toggles Easy Read mode, updates state and cookie, and fetches translations.
+ * @param {Object} [options]
+ * @param {boolean} [options.stopCalls=false]
+ * @async
+ */
 export const toggleEasyReadMode = async ({ stopCalls = false } = {}) => {
   setState("easyReadMode", !state.easyReadMode);
-  
-  // Use localStorage directly for easy-read to ensure persistence across pages
-  try {
-    localStorage.setItem("easyReadMode", state.easyReadMode.toString());
-    console.log('📖 Easy-read mode saved to localStorage:', state.easyReadMode);
-  } catch (e) {
-    console.warn('Failed to save easy-read mode to localStorage:', e);
-    // Fallback to cookie
-    setCookie("easyReadMode", state.easyReadMode, 7);
-  }
-  
-  toggleButtonState("toggle-easy-read-button", state.easyReadMode);
+  setCookie("easyReadMode", state.easyReadMode, 7);
+  toggleButtonState("toggle-easy-read", state.easyReadMode);
 
   // Track the toggle event
   trackToggleEvent('EasyReadMode', state.easyReadMode);
@@ -495,26 +474,40 @@ export const toggleEasyReadMode = async ({ stopCalls = false } = {}) => {
   }*/
 
   stopAudio();
-  setState(
+  /*setState(
     "currentLanguage",
     document.getElementById("language-dropdown").value
-  );
+  );*/
   await fetchTranslations();
 };
 
+/**
+ * Toggles syllables mode and updates state and cookie.
+ */
 export const toggleSyllablesMode = () => {
   setState("syllablesMode", !state.syllablesMode);
   setCookie("syllablesMode", state.syllablesMode, 7);
   toggleButtonState("toggle-syllables", state.syllablesMode);
 };
 
+/**
+ * Initializes the Sign Language quick toggle button.
+ * Makes the button visible if it was hidden.
+ */
+export const initializeSignLanguage = () => {
+  const slQuickToggleButton = document.getElementById("sl-quick-toggle-button");
+  if (slQuickToggleButton && slQuickToggleButton.classList.contains("hidden")) {
+    slQuickToggleButton.classList.remove("hidden");
+  }
+};
+
+/**
+ * Toggles Sign Language mode, updates state and cookie, and manages video and layout.
+ * @param {Object} [options]
+ * @param {boolean} [options.stopCalls=false]
+ */
 export const toggleSignLanguageMode = ({ stopCalls = false } = {}) => {
-  console.log('🎬 Sign Language button clicked!');
-  console.log('🎬 Current signLanguageMode state:', state.signLanguageMode);
-  
   setState("signLanguageMode", !state.signLanguageMode);
-  console.log('🎬 New signLanguageMode state:', state.signLanguageMode);
-  
   setCookie("signLanguageMode", state.signLanguageMode ? "true" : "false", 7);
   toggleButtonState("toggle-sign-language", state.signLanguageMode);
   toggleButtonColor("sl-quick-toggle-button", state.signLanguageMode);
@@ -528,10 +521,8 @@ export const toggleSignLanguageMode = ({ stopCalls = false } = {}) => {
   adjustLayout();
 
   if (state.signLanguageMode) {
-    console.log('🎬 Starting SL video...');
     startSLVideo();
   } else {
-    console.log('🎬 Stopping SL video...');
     stopSLVideo();
   }
   if (!stopCalls && state.readAloudMode) {
@@ -542,6 +533,10 @@ export const toggleSignLanguageMode = ({ stopCalls = false } = {}) => {
   } */
 }
 
+/**
+ * Loads Sign Language mode from cookies and applies state.
+ * Updates UI and video as needed.
+ */
 export const loadSignLanguageMode = () => {
   const signLanguageModeCookie = getCookie("signLanguageMode") === "true";
 
@@ -560,10 +555,16 @@ export const loadSignLanguageMode = () => {
   }
 };
 
-// Load glossary terms based on current language
+/**
+ * Loads glossary terms for the current language and updates state.
+ * Fetches glossary JSON and stores it in state.
+ * @async
+ */
 export const loadGlossaryTerms = async () => {
   try {
-    const response = await fetch(`assets/glossary_${state.currentLanguage}.json`);
+    // Fallback to "es" if state.currentLanguage is not set
+    const language = state.currentLanguage || "es";
+    const response = await fetch(`./content/i18n/${language}/glossary.json`);
     const data = await response.json();
     glossaryTerms = data;
     state.glossaryTerms = data;
@@ -572,24 +573,13 @@ export const loadGlossaryTerms = async () => {
   }
 }
 
+/**
+ * Toggles glossary mode, updates state and cookie, and highlights or removes glossary terms.
+ */
 export const toggleGlossaryMode = () => {
   setState("glossaryMode", !state.glossaryMode);
-  console.log('📚 TOGGLE: New glossaryMode state:', state.glossaryMode);
-  localStorage.setItem('glossaryMode', state.glossaryMode.toString());
-  console.log('📚 TOGGLE: Saved to localStorage:', localStorage.getItem('glossaryMode'));
+  setCookie("glossaryMode", state.glossaryMode, 7);
   toggleButtonState("toggle-glossary", state.glossaryMode);
-
-  //const glossaryButton = document.getElementById("toggle-glossary");
-  //const currentState = glossaryButton.getAttribute('aria-checked') === 'true';
-  //const newState = !currentState;
-  //glossaryMode = newState;
-
-  // Update button state and visuals
-  //glossaryButton.setAttribute('aria-checked', newState);
-
-  // Update visual state
-  //const toggleDot = glossaryButton.querySelector('.dot');
-  //const toggleBackground = glossaryButton.querySelector('[class*="bg-"]');
 
   if (state.glossaryMode) {
     loadGlossaryTerms().then(() => {
@@ -598,31 +588,12 @@ export const toggleGlossaryMode = () => {
   } else {
     removeGlossaryHighlights();
   }
-
-  // if (toggleDot && toggleBackground) {
-  //   if (newState) {
-  //     toggleDot.classList.add('translate-x-5');
-  //     toggleBackground.classList.remove('bg-gray-400');
-  //     toggleBackground.classList.add('bg-blue-700');
-
-  //     // Load and apply glossary when turned on
-  //     // loadGlossaryTerms().then(() => {
-  //     //   highlightGlossaryTerms();
-  //     // });
-  //   } else {
-  //     toggleDot.classList.remove('translate-x-5');
-  //     toggleBackground.classList.remove('bg-blue-700');
-  //     toggleBackground.classList.add('bg-gray-400');
-
-  //     // Remove highlights when turned off
-  //     removeGlossaryHighlights();
-  //   }
-  // }
-
-  // Save state to cookie
-  //setCookie("glossaryMode", glossaryMode, 7);
 };
 
+/**
+ * Highlights glossary terms in the content area.
+ * Adds event listeners for showing definitions.
+ */
 export const highlightGlossaryTerms = () => {
   if (!state.glossaryMode || !glossaryTerms) return;
 
@@ -814,6 +785,11 @@ export const highlightGlossaryTerms = () => {
   });
 };
 
+/**
+ * Shows a glossary definition popup for a clicked term.
+ * Handles popup positioning, accessibility, and navigation to glossary sidebar.
+ * @param {Event} event - The click event from a glossary term.
+ */
 export const showGlossaryDefinition = async (event) => {
 
   // Hide any existing popups
@@ -1070,7 +1046,9 @@ export const showGlossaryDefinition = async (event) => {
   }, 0);
 }
 
-// Remove all glossary term highlights
+/**
+ * Removes all glossary term highlights and glossary popups from the content area.
+ */
 export const removeGlossaryHighlights = () => {
   // First, handle any existing popups
   document.querySelectorAll('.glossary-popup').forEach(popup => {
@@ -1101,99 +1079,66 @@ export const removeGlossaryHighlights = () => {
   });
 };
 
+/**
+ * Loads Easy Read mode from cookies and applies state.
+ * Updates UI and fetches translations.
+ * @async
+ */
 export const loadEasyReadMode = async () => {
-  // First try localStorage for easy-read mode
-  let easyReadModeSetting = null;
-  
-  try {
-    easyReadModeSetting = localStorage.getItem("easyReadMode");
-    if (easyReadModeSetting !== null) {
-      console.log('📖 Easy-read mode loaded from localStorage:', easyReadModeSetting);
-    }
-  } catch (e) {
-    console.warn('Failed to load easy-read mode from localStorage:', e);
-  }
-  
-  // Fallback to cookie if localStorage fails
-  if (easyReadModeSetting === null) {
-    easyReadModeSetting = getCookie("easyReadMode");
-    if (easyReadModeSetting !== null) {
-      console.log('📖 Easy-read mode loaded from cookie (fallback):', easyReadModeSetting);
-    }
-  }
+  const easyReadModeCookie = getCookie("easyReadMode");
 
-  if (easyReadModeSetting !== null) {
-    setState("easyReadMode", easyReadModeSetting === "true");
-    toggleButtonState("toggle-easy-read-button", state.easyReadMode);
+  if (easyReadModeCookie !== "") {
+    setState("easyReadMode", easyReadModeCookie === "true");
+    toggleButtonState("toggle-easy-read", state.easyReadMode);
 
     stopAudio();
-    setState(
+    /*setState(
       "currentLanguage",
       document.getElementById("language-dropdown").value
-    );
-    await fetchTranslations();
+    );*/
   }
 };
 
+/**
+ * Toggles state mode and updates state and cookie.
+ */
 export const toggleStateMode = () => {
   setState("stateMode", !state.stateMode);
   setCookie("stateMode", state.stateMode ? "true" : "false", 7);
   toggleButtonState("toggle-state", state.stateMode);
 };
 
+/**
+ * Loads state mode from cookies and applies state.
+ */
 export const loadStateMode = () => {
   const stateModeCookie = getCookie("stateMode");
   
-  // Default to false (auto-hide disabled) when no cookie is set
-  const stateMode = stateModeCookie === "true";
-
-  setState("stateMode", stateMode);
-  setCookie("stateMode", state.stateMode ? "true" : "false", 7);
-  toggleButtonState("toggle-state", state.stateMode);
-};
-
-export const loadGlossaryMode = () => {
-  console.log('📚 loadGlossaryMode() called!');
-  
-  try {
-    const glossaryModeSetting = localStorage.getItem("glossaryMode");
-    console.log('📚 Raw localStorage value:', glossaryModeSetting);
-    
-    // Check if the value is a complex object (starts with '{') and clean it up
-    if (glossaryModeSetting && glossaryModeSetting.startsWith('{')) {
-      console.log('📚 Found complex object, cleaning up localStorage...');
-      localStorage.removeItem("glossaryMode");
-      setState("glossaryMode", false); // Default to false
-      toggleButtonState("toggle-glossary", false);
-      return;
-    }
-    
-    if (glossaryModeSetting !== null) {
-      const isEnabled = glossaryModeSetting === "true";
-      console.log('📚 Setting glossaryMode state to:', isEnabled);
-      setState("glossaryMode", isEnabled);
-      toggleButtonState("toggle-glossary", state.glossaryMode);
-      console.log('📚 Final state.glossaryMode:', state.glossaryMode);
-      
-      if (state.glossaryMode) {
-        console.log('📚 Glossary mode is active, loading terms...');
-        loadGlossaryTerms().then(() => {
-          highlightGlossaryTerms();
-        });
-      }
-    } else {
-      console.log('📚 No glossaryMode in localStorage, using default (false)');
-    }
-  } catch (e) {
-    console.warn('📚 Failed to load glossary mode from localStorage:', e);
+  // Only apply state if the cookie has a value and the feature is enabled
+  if (stateModeCookie !== "" && stateModeCookie !== null) {
+    const isEnabled = stateModeCookie === "true";
+    setState("stateMode", isEnabled);
+    setCookie("stateMode", isEnabled ? "true" : "false", 7);
+    toggleButtonState("toggle-state", isEnabled);
+  } else {
+    // Set default state - auto-hide disabled by default
+    setState("stateMode", false);
+    setCookie("stateMode", "false", 7);
+    toggleButtonState("toggle-state", false);
   }
 };
 
+/**
+ * Initializes the play bar based on state and cookies.
+ * Shows or hides the play bar as needed.
+ */
 export const initializePlayBar = () => {
   try {
     // Get play bar visibility state
     const playBarVisible = getCookie("playBarVisible") === "true";
     const readAloudMode = getCookie("readAloudMode") === "true";
+    // Set initial state
+    setState("readAloudMode", readAloudMode);
 
     // Get play bar element
     const playBar = document.getElementById("play-bar");
@@ -1217,6 +1162,9 @@ export const initializePlayBar = () => {
   }
 };
 
+/**
+ * Toggles the visibility of the play bar settings panel.
+ */
 export const togglePlayBarSettings = () => {
   const readAloudSettings = document.getElementById("read-aloud-settings");
   if (readAloudSettings.classList.contains("opacity-0")) {
@@ -1240,6 +1188,10 @@ export const togglePlayBarSettings = () => {
   }
 };
 
+/**
+ * Formats navigation items, adds icons, and highlights the current page.
+ * Handles activity completion and page/section formatting.
+ */
 export const formatNavigationItems = () => {
   const navListItems = document.querySelectorAll(".nav__list-item");
 
@@ -1353,6 +1305,9 @@ export const formatNavigationItems = () => {
   });
 }
 
+/**
+ * Updates the play/pause icon in the play bar based on state.
+ */
 export const setPlayPauseIcon = () => {
   const playIcon = document.getElementById("read-aloud-play-icon");
   const pauseIcon = document.getElementById("read-aloud-pause-icon");
@@ -1365,25 +1320,6 @@ export const setPlayPauseIcon = () => {
     pauseIcon.classList.add("hidden");
   }
 };
-
-/*const initializeToggleStates = () => {
-  const toggles = {
-    "toggle-easy-read-button": state.easyReadMode,
-    "toggle-read-aloud": state.readAloudMode,
-    "toggle-syllables": state.syllablesMode,
-    "toggle-eli5": state.eli5Mode,
-    "toggle-autoplay": state.autoplayMode,
-    "toggle-describe-images": state.describeImagesMode,
-  };
-
-  Object.entries(toggles).forEach(([id, value]) => {
-    const toggle = document.getElementById(id);
-    if (toggle) {
-      toggle.checked = value;
-      updateToggleVisuals(toggle);
-    }
-  });
-};*/
 
 const initializePlaybackControls = () => {
   const playbackSpeed = document.getElementById("read-aloud-speed");
@@ -1400,6 +1336,10 @@ const initializePlaybackControls = () => {
   }
 };
 
+/**
+ * Updates toggle switch visuals based on checked state.
+ * @param {HTMLInputElement} toggle - The toggle input element.
+ */
 export const updateToggleVisuals = (toggle) => {
   const container = toggle.closest(".toggle-container");
   if (container) {
@@ -1418,6 +1358,10 @@ export const updateToggleVisuals = (toggle) => {
   }
 };
 
+/**
+ * Extracts glossary terms found on the current page.
+ * @returns {string[]} Array of terms found.
+ */
 export const extractPageTerms = () => {
   const contentArea = document.getElementById('content');
   if (!contentArea) return [];
@@ -1553,6 +1497,10 @@ container.style.transformOrigin = 'top left'; // Ensure scaling starts from the 
 //   initSimpleZoom();
 // });
 
+/**
+ * Checks for Windows scaling and shows a notification if needed.
+ * Also initializes the zoom controller.
+ */
 export const checkWindowsScaling = () => {
   // Initialize the zoom controller first
   initializeZoomController();
@@ -1650,6 +1598,9 @@ export const checkWindowsScaling = () => {
   }
 };
 
+/**
+ * Creates and shows the zoom reset button (or controls).
+ */
 export const createZoomResetButton = () => {
   // Use the more comprehensive zoom controls instead
   return createZoomControls();
@@ -1670,7 +1621,9 @@ export const testZoom = (level) => {
   return setNativeZoom(level);
 };
 
-// Create a public function to manually trigger the zoom reset button creation
+/**
+ * Public function to manually trigger the zoom reset button creation.
+ */
 export const showZoomResetButton = () => {
   return createZoomResetButton();
 };
@@ -1680,3 +1633,85 @@ window.addEventListener('load', () => {
   console.log('Window loaded, checking scaling...');
   setTimeout(checkWindowsScaling, 500); // Slight delay to ensure everything is ready
 });
+
+/**
+ * Shows or hides the sidebar based on provided state.
+ * @param {boolean} show - Whether to show the sidebar (true) or hide it (false).
+ */
+export const setSidebarVisibility = (show) => {
+  const sidebar = document.getElementById("sidebar");
+  if (!sidebar) return;
+
+  if (show) {
+    // Show sidebar
+    sidebar.classList.remove("translate-x-full");
+    sidebar.setAttribute("aria-expanded", "true");
+    sidebar.removeAttribute("inert");
+  } else {
+    // Hide sidebar
+    sidebar.classList.add("translate-x-full");
+    sidebar.setAttribute("aria-expanded", "false");
+    sidebar.setAttribute("inert", "");
+  }
+  // Save current state
+  interfaceCache.sidebarState = show;
+  setCookie("sidebarState", show ? "open" : "closed", 7);
+  setState("sideBarActive", show);
+  adjustLayout();
+  // If zoomed, re-apply zoom to keep sidebar properly positioned
+  const currentZoom = getCurrentZoom();
+  if (currentZoom !== 1) {
+    setTimeout(() => {
+      setNativeZoom(currentZoom);
+    }, 50);
+  }
+};
+
+/**
+ * Shows or hides the navigation popup based on provided state.
+ * @param {boolean} show - Whether to show the navigation (true) or hide it (false).
+ */
+export const setNavVisibility = (show) => {
+  const navPopup = document.getElementById("navPopup");
+  const navList = document.querySelector(".nav__list");
+  if (!navPopup) return;
+
+  // Always ensure transform and transition classes are present
+  navPopup.classList.add("transform", "transition-transform", "duration-300", "ease-in-out");
+
+  if (show) {
+    // Remove translate-x-full to slide in
+    navPopup.classList.remove("-translate-x-full");
+    navPopup.classList.add("left-2");
+    navPopup.setAttribute("aria-expanded", "true");
+    navPopup.removeAttribute("inert");
+
+    // Show navList
+    if (navList) {
+      // navList.removeAttribute("hidden");
+      // Restore scroll position if available
+      const savedPosition = getCookie("navScrollPosition");
+      if (savedPosition) {
+        navList.scrollTop = parseInt(savedPosition);
+      }
+    }
+    setCookie("navState", "open", 7);
+  } else {
+    // Add translate-x-full to slide out
+    navPopup.classList.add("-translate-x-full");
+    navPopup.classList.remove("left-2");
+    navPopup.setAttribute("aria-expanded", "false");
+    navPopup.setAttribute("inert", "");
+
+    // Hide navList and save scroll position
+    if (navList) {
+      const scrollPosition = navList.scrollTop;
+      // navList.setAttribute("hidden", "true");
+      setCookie("navScrollPosition", scrollPosition, 7);
+    }
+    setCookie("navState", "closed", 7);
+  }
+
+  // Save current state
+  interfaceCache.navigation = show;
+};

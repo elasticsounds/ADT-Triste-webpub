@@ -1,7 +1,27 @@
 import { setCookie, getCookie } from "./cookies.js";
 import { state } from "./state.js";
+import { translateText } from "./translations.js";
 
-// Add these new functions at the end of the file (before the exports)
+/**
+ * @module notepad
+ * @description
+ * Utilities for managing the user notepad: toggling visibility, saving/loading notes, and persisting state.
+ */
+
+/**
+ * Initializes the notepad button by making it visible if present.
+ */
+export const initializeNotepad = () => {
+  // Show notepad button if not already shown
+  const notepadButton = document.getElementById("notepad-button");
+  if (notepadButton) {
+    notepadButton.classList.remove("hidden");
+  }
+}
+
+/**
+ * Toggles the notepad open or closed, updates state and cookies, and saves/loads notes as needed.
+ */
 export const toggleNotepad = () => {
   const notepadContent = document.getElementById("notepad-content");
   const notepadButton = document.getElementById("notepad-button");
@@ -37,6 +57,9 @@ export const toggleNotepad = () => {
   }
 }
 
+/**
+ * Saves the current notes from the textarea to localStorage and shows a confirmation message.
+ */
 export const saveNotes = () => {
   const textarea = document.getElementById("notepad-textarea");
   const saveStatus = document.getElementById("notepad-save-status");
@@ -47,7 +70,7 @@ export const saveNotes = () => {
 
     // Show save confirmation
     if (saveStatus) {
-      saveStatus.textContent = "Notes saved";
+      saveStatus.textContent = translateText("notepad-save-success");
       saveStatus.classList.remove("opacity-0");
       saveStatus.classList.add("opacity-100");
 
@@ -60,6 +83,9 @@ export const saveNotes = () => {
   }
 }
 
+/**
+ * Loads saved notes from localStorage into the textarea, if any exist.
+ */
 export const loadSavedNotes = () => {
   const textarea = document.getElementById("notepad-textarea");
 
@@ -71,7 +97,10 @@ export const loadSavedNotes = () => {
   }
 }
 
-export const loadNotePad = () => {
+/**
+ * Loads the notepad state from cookies and opens the notepad if it was previously open.
+ */
+export const loadNotepad = () => {
   const notepadOpen = getCookie("notepadOpen") == "true";
   if (notepadOpen) {
     toggleNotepad();

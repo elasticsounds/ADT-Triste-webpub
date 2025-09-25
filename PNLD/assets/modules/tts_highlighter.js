@@ -1,6 +1,11 @@
-// assets/modules/wordByWordHighlighter.js
+/**
+ * @module tts_highlighter
+ * @description
+ * Provides word-by-word highlighting for TTS audio playback, including subtitle popups for images and glossary integration.
+ */
 import { state } from "./state.js";
-import { stopAudio, unhighlightAllElements } from "./audio.js";
+import { stopAudio } from "./audio.js";
+import { unhighlightAllElements } from './ui_utils.js';
 import { showGlossaryDefinition } from './interface.js';
 
 let timecodeData = null;
@@ -13,13 +18,11 @@ let subtitlePopup = null;
 let lastHighlightedImage = null;
 
 /**
- * Loads the timecode JSON from the root directory based on the current language and starts monitoring the current audio.
+ * Loads the timecode JSON for the current language and starts monitoring the current audio for word highlighting.
+ * @async
  */
 export async function initializeWordByWordHighlighter() {
-
-  return;
-
-  const timecodeJsonUrl = `./timecode_output_${state.currentLanguage}.json`;
+  const timecodeJsonUrl = `./content/i18n/${state.currentLanguage}/timecode/timecode_output.json`;
   try {
     const response = await fetch(timecodeJsonUrl);
     if (!response.ok) {
@@ -32,12 +35,21 @@ export async function initializeWordByWordHighlighter() {
   }
 }
 
+/**
+ * Starts monitoring the current audio for word highlighting.
+ * Sets up a timer to check the audio's currentTime.
+ * @private
+ */
 function startMonitoring() {
   if (monitorInterval) return;
   // Check the audio's currentTime every 50ms for more responsive updates
   monitorInterval = setInterval(checkCurrentAudio, 50);
 }
 
+/**
+ * Checks the current audio and attaches or detaches the word highlighter as needed.
+ * @private
+ */
 function checkCurrentAudio() {
   const audio = state.currentAudio;
   if (audio && !audio._wordHighlighterAttached) {
@@ -48,6 +60,12 @@ function checkCurrentAudio() {
   }
 }
 
+/**
+ * Attaches the word highlighter to the current audio element.
+ * Handles easy-read mode, glossary terms, and subtitle popups for images.
+ * @private
+ * @param {HTMLAudioElement} audio - The audio element to attach the highlighter to.
+ */
 function attachWordHighlighter(audio) {
   // Get the current text element (from state.audioElements and state.currentIndex).
   const audioElements = state.audioElements;
@@ -184,6 +202,13 @@ function attachWordHighlighter(audio) {
   audio._wordHighlighterAttached = true;
 }
 
+/**
+ * Creates a subtitle popup below an image element and displays the provided text.
+ * @private
+ * @param {HTMLElement} imageElement - The image element to anchor the popup to.
+ * @param {string} text - The subtitle text to display.
+ * @returns {HTMLElement} The created subtitle popup element.
+ */
 function createSubtitlePopup(imageElement, text) {
 
   // Remove any click outside listeners before hiding existing popup
@@ -234,7 +259,11 @@ function createSubtitlePopup(imageElement, text) {
   return subtitlePopup;
 }
 
-// Revised handleClickOutside function
+/**
+ * Handles clicks outside the subtitle popup to hide it.
+ * @private
+ * @param {MouseEvent} event
+ */
 function handleClickOutside(event) {
   // Check if we have a popup and if the click was outside both the popup and the currently highlighted image
   if (subtitlePopup && 
@@ -252,7 +281,11 @@ function handleClickOutside(event) {
   }
 }
 
-// Add this function to position the subtitle popup
+/**
+ * Positions the subtitle popup below the given image element.
+ * @private
+ * @param {HTMLElement} imageElement
+ */
 function positionSubtitlePopup(imageElement) {
   if (!subtitlePopup) return;
   
@@ -275,7 +308,10 @@ function positionSubtitlePopup(imageElement) {
   }
 }
 
-// Update hideSubtitlePopup to be more robust
+/**
+ * Hides and removes the subtitle popup from the DOM.
+ * @private
+ */
 function hideSubtitlePopup() {
   if (subtitlePopup) {
     // Remove click outside listener
@@ -295,7 +331,10 @@ function hideSubtitlePopup() {
   lastHighlightedImage = null;
 }
 
-// Modify the original clearHighlights function to also clean up subtitles
+/**
+ * Removes all word highlights and cleans up subtitle popups.
+ * @private
+ */
 function clearHighlights() {
   // Remove the Tailwind highlight class from all wrapped elements.
   const wrappedElements = document.querySelectorAll('[data-words-wrapped="true"]');
@@ -308,6 +347,10 @@ function clearHighlights() {
   });
 }
 
+/**
+ * Detaches the current audio event listeners for word highlighting.
+ * @private
+ */
 function detachCurrentListener() {
   const audio = state.currentAudio;
   if (audio) {
@@ -326,6 +369,14 @@ function detachCurrentListener() {
   document.removeEventListener("audioIndexChanged", clearHighlights);
 }
 
+/**
+ * Wraps the text content of an element in <span> tags for each word, handling glossary terms.
+ * Adds click listeners for glossary terms.
+ * @private
+ * @param {HTMLElement} element - The element whose text to wrap.
+ * @param {Array} wordTimestamps - Array of word timestamp objects.
+ * @param {string} translatedText - The text to use for wrapping.
+ */
 function wrapTextInSpans(element, wordTimestamps, translatedText) {
   const glossaryMapping = {};
   const glossaryElements = element.querySelectorAll('.glossary-term');
@@ -471,6 +522,13 @@ function wrapTextInSpans(element, wordTimestamps, translatedText) {
   });
 }
 
+/**
+ * Updates the highlighted word based on the current audio time.
+ * @private
+ * @param {HTMLAudioElement} audio - The audio element.
+ * @param {HTMLElement} element - The element containing the word spans.
+ * @param {Array} wordTimestamps - Array of word timestamp objects.
+ */
 function updateWordHighlighting(audio, element, wordTimestamps) {
   const currentTime = audio.currentTime;
   let activeIndex = -1;

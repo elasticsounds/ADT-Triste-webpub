@@ -1,11 +1,14 @@
+/**
+ * @module ui_utils
+ * @description
+ * UI utility functions for toggles, audio highlighting, ELI5, glossary, tabs, reference pages, and accessibility.
+ */
+
 import { getState, setState, state } from './state.js';
 import { setCookie, getCookie } from './cookies.js';
 import {
     stopAudio,
-    unhighlightAllElements,
-    unhighlightElement,
     gatherAudioElements,
-    highlightElement,
     playCurrentAudio,
     playAudioSequentially
 } from './audio.js';
@@ -14,6 +17,7 @@ import { toggleButtonColor, toggleButtonState } from './utils.js';
 import { extractPageTerms } from './interface.js';
 import { translateText } from './translations.js';
 import { trackToggleEvent, trackEvent } from './analytics.js';
+import { isFeatureEnabled } from '../base.js';
 
 document.addEventListener('click', (event) => {
   // Check for clicks on any element with glossary-term class or data-glossary-term attribute
@@ -44,15 +48,20 @@ document.addEventListener('click', (event) => {
   }
 }, {capture: true}); // Use capture to ensure this runs before other handlers
 
+/**
+ * Loads the autoplay state from cookies and updates UI.
+ */
 export const loadAutoplayState = () => {
     const autoplayModeCookie = getCookie("autoplayMode");
     if (autoplayModeCookie !== null) {
         setState('autoplayMode', autoplayModeCookie === "true");
+        toggleButtonState("toggle-autoplay", state.autoplayMode);
     }
-    // Always update the button state to match the current state (whether from cookie or default)
-    toggleButtonState("toggle-autoplay", state.autoplayMode);
 };
 
+/**
+ * Loads the describe images state from cookies and updates UI.
+ */
 export const loadDescribeImagesState = () => {
     const describeImagesModeCookie = getCookie("describeImagesMode");
     if (describeImagesModeCookie !== null) {
@@ -73,6 +82,9 @@ export const loadDescribeImagesState = () => {
     }
 };
 
+/**
+ * Loads the syllables state from cookies and updates UI.
+ */
 export const loadSyllablesState = () => {
     const syllablesModeCookie = getCookie("syllablesMode");
     if (syllablesModeCookie !== null) {
@@ -81,6 +93,9 @@ export const loadSyllablesState = () => {
     }
 };
 
+/**
+ * Loads the glossary state from cookies and updates UI.
+ */
 export const loadGlossaryState = () => {
     const glossaryModeCookie = getCookie("glossaryMode");
     if (glossaryModeCookie !== null) {
@@ -89,16 +104,16 @@ export const loadGlossaryState = () => {
     }
 };
 
+/**
+ * Toggles autoplay mode, updates state, UI, and cookies, and starts playback if needed.
+ */
 export const toggleAutoplay = () => {
     stopAudio();
     unhighlightAllElements();
 
     setState('autoplayMode', !state.autoplayMode);
-    console.log('🎵 TOGGLE: New autoplayMode state:', state.autoplayMode);
     toggleButtonState("toggle-autoplay", state.autoplayMode);
-    console.log('🎵 TOGGLE: Button state updated');
-    localStorage.setItem('autoplayMode', state.autoplayMode.toString());
-    console.log('🎵 TOGGLE: Saved to localStorage:', localStorage.getItem('autoplayMode'));
+    setCookie("autoplayMode", state.autoplayMode, 7);
 
     if (state.readAloudMode && state.autoplayMode) {
         setState('currentIndex', 0);
@@ -108,15 +123,16 @@ export const toggleAutoplay = () => {
     }
 };
 
+/**
+ * Toggles describe images mode, updates state, UI, and cookies, and starts playback if needed.
+ */
 export const toggleDescribeImages = () => {
     stopAudio();
     unhighlightAllElements();
 
     setState('describeImagesMode', !state.describeImagesMode);
-    console.log('🖼️ TOGGLE: New describeImagesMode state:', state.describeImagesMode);
     toggleButtonState("toggle-describe-images", state.describeImagesMode);
-    localStorage.setItem('describeImagesMode', state.describeImagesMode.toString());
-    console.log('🖼️ TOGGLE: Saved to localStorage:', localStorage.getItem('describeImagesMode'));
+    setCookie("describeImagesMode", state.describeImagesMode, 7);
 
     // Regather audio elements to update the sequence with or without images
     // gatherAudioElements();
@@ -130,6 +146,9 @@ export const toggleDescribeImages = () => {
     }
 };
 
+/**
+ * Initializes autoplay if both read aloud and autoplay are enabled.
+ */
 export const initializeAutoplay = () => {
     // Don't automatically start playing on page load
     if (state.readAloudMode && state.autoplayMode) {
@@ -142,27 +161,18 @@ export const initializeAutoplay = () => {
         setState('currentIndex', 0);
 
         playAudioSequentially();
-
-        //    // Add one-time listener for user interaction
-        //    const startAudioOnInteraction = () => {
-        //        document.removeEventListener('click', startAudioOnInteraction);
-        //        document.removeEventListener('keydown', startAudioOnInteraction);
-        //    };
-
-        //    document.addEventListener('click', startAudioOnInteraction);
-        //    document.addEventListener('keydown', startAudioOnInteraction);
     }
 };
 
+/**
+ * Loads and updates the toggle button states for all main features.
+ */
 export const loadToggleButtonState = () => {
-    const easyReadItem = document.getElementById("toggle-easy-read-button");
+    const easyReadItem = document.getElementById("toggle-easy-read");
     const readAloudItem = document.getElementById("toggle-read-aloud");
     //const syllablesItem = document.getElementById("toggle-syllables");
     const eli5Item = document.getElementById("toggle-eli5");
-    const autoplayContainer = document.getElementById("autoplay-container");
-    const describeImagesContainer = document.getElementById("describe-images-container");
     const ttsOptionsContainer = document.getElementById("tts-options-container");
-    const eli5Container = document.getElementById("eli5-container");
     //const glossaryItem = document.getElementById("glossary-toggle");
 
     if (!readAloudItem || !eli5Item || !ttsOptionsContainer || !easyReadItem) {
@@ -170,13 +180,22 @@ export const loadToggleButtonState = () => {
         return;
     }
 
-    handleReadAloudState(autoplayContainer, describeImagesContainer, ttsOptionsContainer, eli5Container);
+    // Set visibility for each feature container based on state
+    // setAutoplayContainerVisibility(state.autoplayMode);
+    // setDescribeImagesContainerVisibility(state.describeImagesMode);
+    updateTtsOptionsContainerVisibility(state.readAloudMode);
+    // setEli5ContainerVisibility(state.eli5Mode);
+
+    // Optionally, update button states/colors as before
+    toggleButtonState("toggle-read-aloud", state.readAloudMode);
+    toggleButtonColor("tts-quick-toggle-button", state.readAloudMode);
+    toggleButtonState("toggle-eli5", state.eli5Mode);
+    toggleButtonState("toggle-easy-read", state.easyReadMode);
     handleEli5State();
 };
 
 /**
- * 
- * Initialize the click listeners for every clickable element
+ * Initializes click listeners for all audio elements in state.
  */
 export const initializeAudioElements = () => {
     state.audioElements.forEach(({ element }) => {
@@ -194,7 +213,7 @@ export const initializeAudioElements = () => {
 }
 
 /**
- * Removes all audio click handlers from elements in the audio elements array
+ * Removes all audio click handlers from elements in the audio elements array.
  * Use this function before modifying the page content or when disabling read aloud mode
  */
 export const deactivateAudioElements = () => {
@@ -297,7 +316,7 @@ const handleAudioElementClick = (element, elements) => {
     }
 };
 
-const handleReadAloudState = (autoplayContainer, describeImagesContainer, ttsOptionsContainer, eli5Container) => {
+/* const handleReadAloudState = (autoplayContainer, describeImagesContainer, ttsOptionsContainer, eli5Container) => {
     const readAloudModeCookie = getCookie("readAloudMode");
     if (readAloudModeCookie) {
         setState('readAloudMode', readAloudModeCookie === "true");
@@ -328,23 +347,27 @@ const updateContainersVisibility = (
     } else {
         hideReadAloudContainers(ttsOptionsContainer, autoplayContainer, describeImagesContainer, eli5Container);
     }
-};
+}; */
 
 export const showReadAloudContainers = () => {
     const ttsOptionsContainer = document.getElementById('tts-options-container');
-    const autoplayContainer = document.getElementById('autoplay-container');
+    //const autoplayContainer = document.getElementById('autoplay-container');
     const describeImagesContainer = document.getElementById('describe-images-container');
     const eli5Container = document.querySelector('#eli5-label')?.closest('.flex');
 
     // Show options and ensure proper spacing
     ttsOptionsContainer?.classList.remove('hidden');
-    autoplayContainer?.classList.remove('hidden');
+    //autoplayContainer?.classList.remove('hidden');
     describeImagesContainer?.classList.remove('hidden');
 
     ttsOptionsContainer?.classList.add('mt-4', 'mb-2', 'px-4');
     eli5Container?.classList.add('mt-4');
 };
 
+/**
+ * Updates the play/pause icon in the UI based on playback state.
+ * @param {boolean} isPlaying - Whether audio is currently playing.
+ */
 export const updatePlayPauseIcon = (isPlaying) => {
     const playIcon = document.getElementById("read-aloud-play-icon");
     const pauseIcon = document.getElementById("read-aloud-pause-icon");
@@ -357,6 +380,14 @@ export const updatePlayPauseIcon = (isPlaying) => {
     }
 };
 
+/**
+ * Hides the read aloud containers (TTS options, autoplay, describe images, ELI5) and updates ARIA attributes.
+ * @param {HTMLElement} ttsOptionsContainer - The TTS options container element.
+ * @param {HTMLElement} autoplayContainer - The autoplay container element.
+ * @param {HTMLElement} describeImagesContainer - The describe images container element.
+ * @param {HTMLElement} eli5Container - The ELI5 container element.
+ * @private
+ */
 const hideReadAloudContainers = (ttsOptionsContainer, autoplayContainer, describeImagesContainer, eli5Container) => {
     ttsOptionsContainer.classList.add("hidden");
     ttsOptionsContainer.setAttribute("aria-expanded", "false");
@@ -365,10 +396,15 @@ const hideReadAloudContainers = (ttsOptionsContainer, autoplayContainer, describ
     eli5Container.classList.add("border-t", "border-gray-300");
 };
 
+/**
+ * Handles the ELI5 state, toggling the explain button visibility and updating the toggle state.
+ * Checks feature availability and cookie, updates state and UI accordingly.
+ * @private
+ */
 const handleEli5State = () => {
     const explainButton = document.getElementById('explain-me-button');
     const eli5ModeCookie = getCookie("eli5Mode");
-    if (eli5ModeCookie) {
+    if (isFeatureEnabled("eli5") && eli5ModeCookie) {
         setState('eli5Mode', eli5ModeCookie === "true");
         toggleButtonState("toggle-eli5", state.eli5Mode);
 
@@ -385,14 +421,18 @@ const handleEli5State = () => {
     }
 };
 
+/**
+ * Displays ELI5 content in the UI if available for the current section.
+ * Applies custom list styling for ELI5 content.
+ * @private
+ */
 const displayEli5Content = () => {
-    const mainSection = document.querySelector('section[data-id^="sectioneli5"]');
-    if (!mainSection) {
+    const eli5Id = document.querySelector('section[data-eli5-id]')?.getAttribute("data-eli5-id");
+    if (!eli5Id) {
         console.log('ELI5 section not found on this page, skipping content display');
         return;
     }
     
-    const eli5Id = mainSection.getAttribute("data-id");
     const eli5Text = state.translations[eli5Id];
     
     if (eli5Text) {
@@ -429,11 +469,12 @@ const displayEli5Content = () => {
     }
 };
 
+/**
+ * Toggles ELI5 mode, updates state, cookies, and UI.
+ */
 export const toggleEli5Mode = () => {
     setState('eli5Mode', !state.eli5Mode);
-    console.log('💡 TOGGLE: New eli5Mode state:', state.eli5Mode);
-    localStorage.setItem('eli5Mode', state.eli5Mode.toString());
-    console.log('💡 TOGGLE: Saved to localStorage:', localStorage.getItem('eli5Mode'));
+    setCookie("eli5Mode", state.eli5Mode, 7);
     toggleButtonState("toggle-eli5", state.eli5Mode);
 
     // Track the toggle event
@@ -445,11 +486,42 @@ export const toggleEli5Mode = () => {
     handleEli5ModeToggle();
 };
 
+/**
+ * Initializes ELI5 UI elements and ensures accessibility.
+ */
+export const initializeEli5 = () => {
+    // Show the explain-me-button if it exists and is hidden
+    const explainButton = document.getElementById("explain-me-button");
+    if (explainButton && explainButton.classList.contains("hidden")) {
+        explainButton.classList.remove("hidden");
+        explainButton.setAttribute('aria-hidden', 'false');
+        explainButton.setAttribute('tabindex', '0');
+    }
+
+    // Show the toggle-eli5 button if it exists and is hidden
+    const toggleEli5Button = document.getElementById("toggle-eli5");
+    if (toggleEli5Button && toggleEli5Button.classList.contains("hidden")) {
+        toggleEli5Button.classList.remove("hidden");
+        toggleEli5Button.setAttribute('aria-hidden', 'false');
+        toggleEli5Button.setAttribute('tabindex', '0');
+    }
+
+    // Show the container of toggle-eli5 if it exists and is hidden
+    const eli5Container = document.getElementById("eli5-container");
+    if (eli5Container && eli5Container.classList.contains("hidden")) {
+        eli5Container.classList.remove("hidden");
+        eli5Container.setAttribute('aria-hidden', 'false');
+    }
+}
+
+/**
+ * Handles the ELI5 popup, including open/close and audio playback.
+ */
 export const handleEli5Popup = () => {
     const explainButton = document.getElementById('explain-me-button');
     const eli5Content = document.getElementById('eli5-content');
     const closeButton = document.getElementById('close-eli5-content');
-    const mainSection = document.querySelector('section[data-id^="sectioneli5"]');
+    const mainSection = document.querySelector('section[data-eli5-id]');
     
     // Check if elements exist before proceeding
     if (!explainButton || !eli5Content || !closeButton || !mainSection) {
@@ -457,7 +529,7 @@ export const handleEli5Popup = () => {
         return;
     }
     
-    const eli5Id = mainSection.getAttribute("data-id");
+    const eli5Id = mainSection.getAttribute("data-eli5-id");
 
     // Toggle the visibility when the button is clicked
     explainButton.addEventListener('click', function () {
@@ -493,10 +565,15 @@ export const handleEli5Popup = () => {
     });
 };
 
+/**
+ * Handles toggling of ELI5 mode, updating content and explain button visibility.
+ * Clears content and hides the button if ELI5 mode is off.
+ * @private
+ */
 const handleEli5ModeToggle = () => {
     const explainButton = document.getElementById('explain-me-button');
     if (state.eli5Mode) {
-        const mainSection = document.querySelector('section[data-id^="sectioneli5"]');
+        const mainSection = document.querySelector('section[data-eli5-id]');
         if (!mainSection) {
             console.log('ELI5 section not found on this page');
             if (explainButton) {
@@ -505,7 +582,7 @@ const handleEli5ModeToggle = () => {
             return;
         }
 
-        const eli5Id = mainSection.getAttribute("data-id");
+        const eli5Id = mainSection.getAttribute("data-eli5-id");
         const eli5Text = state.translations[eli5Id];
 
         if (eli5Text) {
@@ -526,18 +603,32 @@ const handleEli5ModeToggle = () => {
     }
 };
 
+/**
+ * Updates the ELI5 content area with the provided text and ID.
+ * @param {string} eli5Id - The ELI5 section ID.
+ * @param {string} eli5Text - The ELI5 content to display.
+ * @private
+ */
 const updateEli5Content = (eli5Id, eli5Text) => {
     const eli5Container = document.getElementById("eli5-content-text");
     eli5Container.innerHTML = `<span data-id="${eli5Id}">${eli5Text}</span>`;
     eli5Container.classList.remove("hidden");
 };
 
+/**
+ * Handles ELI5 audio playback when ELI5 content is shown.
+ * @param {string} eli5Id - The ELI5 section ID.
+ * @private
+ */
 const handleEli5Audio = (eli5Id) => {
     if (state.readAloudMode) {
         stopAudio();
         const eli5Container = document.getElementById("eli5-content-text");
         highlightElement(eli5Container);
-        const eli5AudioSrc = state.audioFiles[eli5Id];
+        // Get the current language from state or a global config
+        const currentLanguage = state.currentLanguage || (window.appConfig && window.appConfig.languages && window.appConfig.languages.default) || 'es';
+        const audioBasePath = `content/i18n/${currentLanguage}/audio/`;
+        const eli5AudioSrc = audioBasePath + state.audioFiles[eli5Id];
 
         if (eli5AudioSrc) {
             addEli5AudioToQueue(eli5AudioSrc, eli5Container);
@@ -545,6 +636,12 @@ const handleEli5Audio = (eli5Id) => {
     }
 };
 
+/**
+ * Adds ELI5 audio to the audio queue and starts playback.
+ * @param {string} audioSrc - The audio source URL.
+ * @param {HTMLElement} container - The container element for ELI5 content.
+ * @private
+ */
 const addEli5AudioToQueue = (audioSrc, container) => {
     // Check if the element is already in the audio queue
     const existingIndex = state.audioElements.findIndex(
@@ -571,6 +668,10 @@ const addEli5AudioToQueue = (audioSrc, container) => {
     playCurrentAudio();
 };
 
+/**
+ * Removes ELI5 audio from the audio queue and stops playback.
+ * @private
+ */
 const removeEli5AudioFromQueue = () => {
     // Stop the audio and unhighlight all elements
     stopAudio();
@@ -590,6 +691,12 @@ const removeEli5AudioFromQueue = () => {
     }
 };
 
+/**
+ * Plays ELI5 audio directly and updates playback state.
+ * @param {string} audioSrc - The audio source URL.
+ * @param {HTMLElement} container - The container element for ELI5 content.
+ * @private
+ */
 const playEli5Audio = (audioSrc, container) => {
     stopAudio();
     setState('eli5Active', true);
@@ -609,6 +716,10 @@ const playEli5Audio = (audioSrc, container) => {
     setPlayPauseIcon();
 };
 
+/**
+ * Clears the ELI5 content area and hides it.
+ * @private
+ */
 const clearEli5Content = () => {
     const eli5Container = document.getElementById("eli5-content-text");
     eli5Container.textContent = "";
@@ -642,6 +753,9 @@ export const announceToScreenReader = (message, assertive = false) => {
     }, 50);
 }
 
+/**
+ * Populates glossary terms in the sidebar and page glossary lists.
+ */
 export const populateGlossaryTerms = () => {
     loadGlossaryTerms().then(() => {
         const glossaryList = document.getElementById('glossary-terms-book');
@@ -810,7 +924,16 @@ export const populateGlossaryTerms = () => {
     });
 };
 
-// Enhanced createGlossaryItem function with improved keyboard navigation
+/**
+ * Creates a glossary item element and appends it to the glossary list.
+ * Adds keyboard and click support for accessibility.
+ * @param {HTMLElement} glossaryList - The glossary list container.
+ * @param {string} term - The glossary term.
+ * @param {string} emoji - The emoji associated with the term.
+ * @param {string} definition - The definition of the term.
+ * @param {string} variation - The main term or variation key.
+ * @private
+ */
 const createGlossaryItem = (glossaryList, term, emoji, definition, variation) => {
     // Create a container for each glossary item
     const glossaryItem = document.createElement('div');
@@ -938,6 +1061,7 @@ const createGlossaryItem = (glossaryList, term, emoji, definition, variation) =>
 
 export const initializeGlossary = () => {
     const glossaryButton = document.getElementById('glossary-button');
+    const glossaryButtonContainer = glossaryButton?.closest('.flex.justify-between.items-left.border-t.border-gray-300');
     const glossaryContent = document.getElementById('glossary-content');
     const backToSidebarButton = document.getElementById('back-to-sidebar');
     const sidebarContent = document.getElementById('sidebar-content');
@@ -949,6 +1073,11 @@ export const initializeGlossary = () => {
     const glossaryTermsBook = document.getElementById('glossary-terms-book');
     const glossaryTermDetails = document.getElementById('glossary-term-details');
     const closeGlossaryTermDetailsButton = document.getElementById('close-glossary-term-details');
+
+    // Show the glossary button container if the button exists
+    if (glossaryButton && glossaryButtonContainer) {
+        glossaryButtonContainer.classList.remove('hidden');
+    }
     
     populateGlossaryTerms();
 
@@ -1010,7 +1139,7 @@ export const initializeGlossary = () => {
                 pageContent.classList.add('hidden');
                 bookContent.classList.remove('hidden');
                 pageTab.classList.remove('text-blue-700');
-                bookTab.classList.add("text-blue-700", "border-b-4", "border-blue-700", "-mb-1");
+                bookTab.classList.add("text-blue-700", "border-b-4", "-mb-1", "border-blue-700");
                 pageTab.classList.remove("border-b-4", "border-blue-700", "text-blue-700", "-mb-1");
             }
             
@@ -1116,6 +1245,9 @@ export const initializeGlossary = () => {
     }
 };
 
+/**
+ * Initializes the assistant/settings tabs and restores saved tab state.
+ */
 export const initializeTabs = () => {
     const assistantTab = document.getElementById('assistant-tab');
     const settingsTab = document.getElementById('settings-tab');
@@ -1315,107 +1447,90 @@ export const displayReturnButton = () => {
     console.log("Return button added with fixed positioning");
 };
 
-// // In wrapTextInSpans function, simplify the event handler
-// element.querySelectorAll('[data-glossary-term="true"]').forEach(term => {
-//   // Add the data-attribute but let the global handler handle the click
-//   term.setAttribute('data-glossary-term', 'true');
-  
-//   // We can remove individual click handlers since the global one handles this now
-//   // Or keep a simple handler to ensure we get proper cursor styles
-//   term.addEventListener('click', (event) => {
-//     // This ensures we mark glossary clicks for the audio handler
-//     window._isGlossaryTermClick = true;
-//   });
-
-// Load functions for localStorage persistence
-export const loadAutoplayMode = () => {
-  console.log('🎵 loadAutoplayMode() called!');
-  
-  try {
-    const autoplayModeSetting = localStorage.getItem("autoplayMode");
-    console.log('🎵 Raw localStorage value:', autoplayModeSetting);
-    
-    // Check if the value is a complex object (starts with '{') and clean it up
-    if (autoplayModeSetting && autoplayModeSetting.startsWith('{')) {
-      console.log('🎵 Found complex object, cleaning up localStorage...');
-      localStorage.removeItem("autoplayMode");
-      setState("autoplayMode", false); // Default to false
-      toggleButtonState("toggle-autoplay", false);
-      return;
+/**
+ * Sets the visibility of the autoplay container.
+ * @param {boolean} enabled - Whether to show the container.
+ */
+export const setAutoplayContainerVisibility = (enabled) => {
+    const autoplayContainer = document.getElementById('autoplay-container');
+    if (autoplayContainer) {
+        autoplayContainer.classList.toggle('hidden', !enabled);
     }
-    
-    if (autoplayModeSetting !== null) {
-      const isEnabled = autoplayModeSetting === "true";
-      console.log('🎵 Setting autoplayMode state to:', isEnabled);
-      setState("autoplayMode", isEnabled);
-      toggleButtonState("toggle-autoplay", state.autoplayMode);
-      console.log('🎵 Final state.autoplayMode:', state.autoplayMode);
-    } else {
-      console.log('🎵 No autoplayMode in localStorage, using default (false)');
-    }
-  } catch (e) {
-    console.warn('🎵 Failed to load autoplay mode from localStorage:', e);
-  }
 };
 
-export const loadDescribeImagesMode = () => {
-  console.log('🖼️ loadDescribeImagesMode() called!');
-  
-  try {
-    const describeImagesModeSetting = localStorage.getItem("describeImagesMode");
-    console.log('🖼️ Raw localStorage value:', describeImagesModeSetting);
-    
-    // Check if the value is a complex object (starts with '{') and clean it up
-    if (describeImagesModeSetting && describeImagesModeSetting.startsWith('{')) {
-      console.log('🖼️ Found complex object, cleaning up localStorage...');
-      localStorage.removeItem("describeImagesMode");
-      setState("describeImagesMode", false); // Default to false
-      toggleButtonState("toggle-describe-images", false);
-      return;
+/**
+ * Sets the visibility of the describe images container.
+ * @param {boolean} enabled - Whether to show the container.
+ */
+export const setDescribeImagesContainerVisibility = (enabled) => {
+    const describeImagesContainer = document.getElementById('describe-images-container');
+    if (describeImagesContainer) {
+        describeImagesContainer.classList.toggle('hidden', !enabled);
     }
-    
-    if (describeImagesModeSetting !== null) {
-      const isEnabled = describeImagesModeSetting === "true";
-      console.log('🖼️ Setting describeImagesMode state to:', isEnabled);
-      setState("describeImagesMode", isEnabled);
-      toggleButtonState("toggle-describe-images", state.describeImagesMode);
-      console.log('🖼️ Final state.describeImagesMode:', state.describeImagesMode);
-    } else {
-      console.log('🖼️ No describeImagesMode in localStorage, using default (false)');
-    }
-  } catch (e) {
-    console.warn('🖼️ Failed to load describe images mode from localStorage:', e);
-  }
 };
 
-export const loadEli5Mode = () => {
-  console.log('💡 loadEli5Mode() called!');
-  
-  try {
-    const eli5ModeSetting = localStorage.getItem("eli5Mode");
-    console.log('💡 Raw localStorage value:', eli5ModeSetting);
-    
-    // Check if the value is a complex object (starts with '{') and clean it up
-    if (eli5ModeSetting && eli5ModeSetting.startsWith('{')) {
-      console.log('💡 Found complex object, cleaning up localStorage...');
-      localStorage.removeItem("eli5Mode");
-      setState("eli5Mode", false); // Default to false
-      toggleButtonState("toggle-eli5", false);
-      return;
-    }
-    
-    if (eli5ModeSetting !== null) {
-      const isEnabled = eli5ModeSetting === "true";
-      console.log('💡 Setting eli5Mode state to:', isEnabled);
-      setState("eli5Mode", isEnabled);
-      toggleButtonState("toggle-eli5", state.eli5Mode);
-      console.log('💡 Final state.eli5Mode:', state.eli5Mode);
+/**
+ * Updates the visibility of the TTS options container based on feature state.
+ * @param {boolean} show - Whether to show the container.
+ */
+export const updateTtsOptionsContainerVisibility = (show) => {
+    const ttsOptionsContainer = document.getElementById('tts-options-container');
+    if (!ttsOptionsContainer) return;
+
+    if (show && (isFeatureEnabled('autoplay') || isFeatureEnabled('describeImages'))) {
+        ttsOptionsContainer.classList.remove('hidden');
     } else {
-      console.log('💡 No eli5Mode in localStorage, using default (false)');
+        ttsOptionsContainer.classList.add('hidden');
     }
-  } catch (e) {
-    console.warn('💡 Failed to load eli5 mode from localStorage:', e);
-  }
 };
-// });
+
+/**
+ * Sets the visibility of the ELI5 container.
+ * @param {boolean} enabled - Whether to show the container.
+ */
+export const setEli5ContainerVisibility = (enabled) => {
+    const eli5Container = document.getElementById('eli5-container');
+    if (eli5Container) {
+        eli5Container.classList.toggle('hidden', !enabled);
+    }
+};
+
+/**
+ * Highlights a DOM element for audio playback.
+ * @param {HTMLElement} element - The element to highlight.
+ */
+export const highlightElement = (element) => {
+    element?.classList.add(
+        'outline',
+        'outline-blue-300',
+        'outline-2',
+        'bg-blue-100',
+        'bg-opacity-30',
+        'text-black',
+        'rounded-lg'
+    );
+};
+
+/**
+ * Removes highlight from a DOM element.
+ * @param {HTMLElement} element - The element to unhighlight.
+ */
+export const unhighlightElement = (element) => {
+    element?.classList.remove(
+        'outline',
+        'outline-blue-300',
+        'bg-opacity-30',
+        'outline-2',
+        'bg-blue-100',
+        'text-black'
+    );
+    
+};
+
+/**
+ * Removes highlight from all elements.
+ */
+export const unhighlightAllElements = () => {
+    document.querySelectorAll('.bg-blue-100').forEach(unhighlightElement);
+};
 

@@ -30,8 +30,8 @@ async function loadTimecodeForElement(elementId) {
     return timecodeCache[elementId];
   }
   
-  // Format: timecodes/[element-id]_[lang]_timecodes.json
-  const timecodeJsonUrl = `./timecodes/${elementId}_${state.currentLanguage}_uy_timecodes.json`;
+  // Format: timecodes/[lang]/timecode_output.json
+  const timecodeJsonUrl = `./content/i18n/${state.currentLanguage}/timecode/timecode_output.json`;
   
   try {
     const response = await fetch(timecodeJsonUrl);
@@ -103,7 +103,7 @@ async function attachWordHighlighter(audio) {
     
     // Use easyread translation if not a header and not in excluded areas
     if (!isHeader && !isExcluded) {
-      const easyReadKey = `easyread-${dataId}`;
+      const easyReadKey = `${dataId}_easy_read`;
       if (state.translations && state.translations.hasOwnProperty(easyReadKey)) {
         translationKey = easyReadKey;
         

@@ -1,8 +1,17 @@
+/**
+ * @module navigation
+ * @description
+ * Handles navigation events, state saving/restoring, keyboard shortcuts, and navigation UI logic.
+ */
 import { setCookie, getCookie } from "./cookies.js";
-import { cacheInterfaceElements, toggleSidebar } from "./interface.js";
+import { cacheInterfaceElements, toggleSidebar, setNavVisibility } from "./interface.js";
 import { trackNavigation } from "./analytics.js";
 import { cycleLanguage } from "./translations.js";
 
+/**
+ * Handles navigation link/button clicks, saves state, and transitions to the target page.
+ * @param {Event} event - The navigation event.
+ */
 export const handleNavigation = (event) => {
   if (
     event.target.matches(".nav__list-link") ||
@@ -38,6 +47,9 @@ export const handleNavigation = (event) => {
   }
 };
 
+/**
+ * Saves the current page state (sidebar, scroll positions) to sessionStorage.
+ */
 export const savePageState = () => {
   const state = {
     sidebarState: getCookie("sidebarState"),
@@ -48,6 +60,9 @@ export const savePageState = () => {
   sessionStorage.setItem("pageState", JSON.stringify(state));
 };
 
+/**
+ * Restores the page state (sidebar, scroll positions) from sessionStorage.
+ */
 export const restorePageState = () => {
   try {
     const savedState = sessionStorage.getItem("pageState");
@@ -68,101 +83,102 @@ export const restorePageState = () => {
   }
 };
 
+/**
+ * Sets the navigation state (open/closed) and highlights the active link.
+ * @param {boolean} state - Whether navigation should be open.
+ */
 export const setNavState = (state) => {
-  const navToggle = document.querySelector(".nav__toggle");
   const navList = document.querySelector(".nav__list");
   const navLinks = document.querySelectorAll(".nav__list-link");
-  const navPopup = document.getElementById("navPopup");
-  const basePath = window.location.pathname.substring(
-    0,
-    window.location.pathname.lastIndexOf("/") + 1
-  );
 
-  if (!navList || !navToggle || !navLinks || !navPopup) {
+  if (!navList || !navLinks) {
     return;
   }
-  // const isNavOpen = !navList.hasAttribute("hidden");
-  const navState = state;
+
+  // Use the shared visibility function to handle most operations
+  //setNavVisibility(state);
+
+  // Navigation-specific behaviors
   const currentPath = window.location.pathname.split("/").pop() || "index.html";
-  console.log("setNav - Nav is open:", navState);
+  handleActiveLink(state, currentPath, navLinks, navList);
 
-  setNavToggle(navState, navList, navToggle, basePath);
-  setNavPopupState(navPopup, navState);
-  handleActiveLink(navState, currentPath, navLinks, navList);
+  console.log("setNavState - Nav is:", state ? "open" : "closed");
 };
 
-const setNavToggle = (navState, navList, navToggle, basePath) => {
-  if (!navState) {
-    const scrollPosition = navList.scrollTop;
-    setCookie("navScrollPosition", scrollPosition, 7, basePath);
-    navToggle.setAttribute("aria-expanded", "false");
-    navList.setAttribute("hidden", "true");
-    setCookie("navState", "closed", 7, basePath);
-  } else {
-    navToggle.setAttribute("aria-expanded", "true");
-    navList.removeAttribute("hidden");
-    setCookie("navState", "open", 7, basePath);
-
-    const savedPosition = getCookie("navScrollPosition");
-    if (savedPosition) {
-      navList.scrollTop = parseInt(savedPosition);
-    }
-  }
+/**
+ * Sets the navigation toggle button's aria-expanded attribute.
+ * @param {boolean} navState - Navigation open state.
+ * @param {HTMLElement} navToggle - The toggle button element.
+ * @private
+ */
+const setNavToggle = (navState, navToggle) => {
+  if (!navToggle) return;
+  navToggle.setAttribute("aria-expanded", navState ? "true" : "false");
 };
 
+/**
+ * Sets the navigation popup's state and accessibility attributes.
+ * @param {HTMLElement} navPopup - The navigation popup element.
+ * @param {boolean} state - Whether navigation should be open.
+ */
 export const setNavPopupState = (navPopup, state) => {
   if (!state) {
     navPopup.classList.add("-translate-x-full");
     navPopup.setAttribute("aria-expanded", "false");
     navPopup.setAttribute("inert", "");
+    navPopup.classList.remove("left-2");
   } else {
     navPopup.classList.remove("-translate-x-full");
     navPopup.setAttribute("aria-expanded", "true");
     navPopup.removeAttribute("inert");
+    navPopup.classList.add("left-2");
   }
 };
 
-export const toggleNav = () => {
-  const navToggle = document.querySelector(".nav__toggle");
+/**
+ * Toggles the navigation popup open/closed and updates toggle button.
+ */
+export const toggleNav = (newState = null) => {
+  const navPopup = document.getElementById("navPopup");
   const navList = document.querySelector(".nav__list");
   const navLinks = document.querySelectorAll(".nav__list-link");
-  const navPopup = document.getElementById("navPopup");
-  const basePath = window.location.pathname.substring(
-    0,
-    window.location.pathname.lastIndexOf("/") + 1
-  );
+  const navToggle = document.querySelector(".nav__toggle");
 
   if (!navList || !navToggle || !navLinks || !navPopup) {
     return;
   }
-  const isNavOpen = !navList.hasAttribute("hidden");
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
-  console.log("toggleNav - Nav is open:", isNavOpen);
 
-  handleNavToggle(isNavOpen, navList, navToggle, basePath);
-  updateNavPopupState(navPopup);
-  handleActiveLink(!isNavOpen, currentPath, navLinks, navList);
-};
+  // Filter out non-boolean values (like PointerEvent objects)
+  const validState = typeof newState === 'boolean' ? newState : null;
 
-const handleNavToggle = (isNavOpen, navList, navToggle, basePath) => {
-  if (isNavOpen) {
-    const scrollPosition = navList.scrollTop;
-    setCookie("navScrollPosition", scrollPosition, 7, basePath);
-    navToggle.setAttribute("aria-expanded", "false");
-    navList.setAttribute("hidden", "true");
-    setCookie("navState", "closed", 7, basePath);
+  // Determine current state
+  let isNavOpen;
+  if (validState !== null) {
+    isNavOpen = !validState;
   } else {
-    navToggle.setAttribute("aria-expanded", "true");
-    navList.removeAttribute("hidden");
-    setCookie("navState", "open", 7, basePath);
-
-    const savedPosition = getCookie("navScrollPosition");
-    if (savedPosition) {
-      navList.scrollTop = parseInt(savedPosition);
-    }
+    isNavOpen = getCookie("navState") === "open";
   }
+  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+
+  // Toggle navigation visibility and toggle button
+  setNavVisibility(!isNavOpen);
+  setNavToggle(!isNavOpen, navToggle);
+
+  // Additional navigation-specific operations
+  handleActiveLink(!isNavOpen, currentPath, navLinks, navList);
+
+  // Log state for debugging
+  console.log("toggleNav - Nav is now:", !isNavOpen ? "open" : "closed");
 };
 
+/**
+ * Highlights the active navigation link and scrolls it into view if needed.
+ * @param {boolean} isNavOpen - Whether navigation is open.
+ * @param {string} currentPath - The current page path.
+ * @param {NodeList} navLinks - List of navigation link elements.
+ * @param {HTMLElement} navList - The navigation list element.
+ * @private
+ */
 const handleActiveLink = (isNavOpen, currentPath, navLinks, navList) => {
   if (!isNavOpen) return;
 
@@ -187,7 +203,7 @@ const handleActiveLink = (isNavOpen, currentPath, navLinks, navList) => {
   }
 };
 
-export const updateNavPopupState = (navPopup) => {
+/* export const updateNavPopupState = (navPopup) => {
   const isHidden = navPopup.classList.toggle("-translate-x-full");
   navPopup.setAttribute("aria-expanded", !isHidden ? "true" : "false");
   if (isHidden) {
@@ -195,8 +211,12 @@ export const updateNavPopupState = (navPopup) => {
   } else {
     navPopup.removeAttribute("inert");
   }
-};
+  navPopup.classList.toggle("left-2");
+}; */
 
+/**
+ * Navigates to the next page in the navigation list.
+ */
 export const nextPage = () => {
   const currentHref = window.location.href.split("/").pop() || "index.html";
   console.log("Current page:", currentHref); // Debug log
@@ -246,7 +266,9 @@ export const nextPage = () => {
   }
 };
 
-// Similarly update previousPage for consistency
+/**
+ * Navigates to the previous page in the navigation list.
+ */
 export const previousPage = () => {
   const currentHref = window.location.href.split("/").pop() || "index.html";
   const navItems = Array.from(document.querySelectorAll(".nav__list-link"));
@@ -279,7 +301,11 @@ export const previousPage = () => {
     }, 150);
   }
 };
-// Handle keyboard events for navigation
+
+/**
+ * Handles keyboard shortcuts for navigation and sidebar toggling.
+ * @param {KeyboardEvent} event - The keyboard event.
+ */
 export function handleKeyboardShortcuts(event) {
   console.log("handleKeyboardShortcuts called with key:", event.key);
 
@@ -391,24 +417,27 @@ export function handleKeyboardShortcuts(event) {
         cycleLanguage();
         break;
     }
-     return;
+    return;
   }
 }
 
+/**
+ * Handles Escape key to close nav/sidebar and focus main content.
+ * @private
+ */
 const escapeKeyPressed = () => {
   const navPopup = document.getElementById("navPopup");
   const sidebar = document.getElementById("sidebar");
   const content = document.querySelector("body > .container");
-  
+
   // Check if nav is open
-  if (!navPopup.classList.contains('-translate-x-full')) {
-    // Close nav
-    toggleNav();
+  if (navPopup && navPopup.getAttribute("aria-expanded") === "true") {
+    // Close nav using the proper function
+    setNavVisibility(false);
   }
   // Check if sidebar is open
-  else if (!sidebar.classList.contains('translate-x-full')) {
+  else if (sidebar && !sidebar.classList.contains('translate-x-full')) {
     toggleSidebar();
-    // Focus is handled within toggleSidebar now
   }
   // Move focus to main content
   if (content) {
@@ -418,8 +447,7 @@ const escapeKeyPressed = () => {
 };
 
 /**
- * Handle clicks outside of menus to close them
- * This improves usability by allowing users to dismiss menus by clicking elsewhere
+ * Sets up a click handler to close nav/sidebar when clicking outside.
  */
 export const setupClickOutsideHandler = () => {
   document.addEventListener('click', (event) => {
@@ -428,43 +456,43 @@ export const setupClickOutsideHandler = () => {
     const navToggle = document.querySelector('.nav__toggle');
     const sidebarToggle = document.getElementById('open-sidebar');
     const content = document.querySelector('body > .container');
-    
-    // Check if nav menu is open
-    const isNavOpen = navPopup && !navPopup.classList.contains('-translate-x-full');
-    
+
+    // Check if nav menu is open using aria-expanded attribute
+    const isNavOpen = navPopup && navPopup.getAttribute("aria-expanded") === "true";
+
     // Check if sidebar is open
     const isSidebarOpen = sidebar && !sidebar.classList.contains('translate-x-full');
-    
+
     // If neither menu is open, no action needed
     if (!isNavOpen && !isSidebarOpen) {
       return;
     }
-    
+
     // Check if click is outside the navigation menu
-    const clickedOutsideNav = isNavOpen && 
-      !navPopup.contains(event.target) && 
+    const clickedOutsideNav = isNavOpen &&
+      !navPopup.contains(event.target) &&
       (!navToggle || !navToggle.contains(event.target));
-    
+
     // Check if click is outside the sidebar
-    const clickedOutsideSidebar = isSidebarOpen && 
-      !sidebar.contains(event.target) && 
+    const clickedOutsideSidebar = isSidebarOpen &&
+      !sidebar.contains(event.target) &&
       (!sidebarToggle || !sidebarToggle.contains(event.target));
-    
+
     // Close navigation if clicked outside
     if (clickedOutsideNav) {
       toggleNav();
     }
-    
+
     // Close sidebar if clicked outside
     if (clickedOutsideSidebar) {
       toggleSidebar();
     }
-    
+
     // Focus main content if a menu was closed
     if ((clickedOutsideNav || clickedOutsideSidebar) && content) {
       content.setAttribute('tabindex', '-1');
       content.focus();
-      
+
       // Announce to screen readers (if your announceToScreenReader function is available)
       try {
         const { announceToScreenReader } = require('./ui_utils.js');
