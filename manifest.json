@@ -1,0 +1,2052 @@
+{
+  "@context": "https://readium.org/webpub-manifest/context.jsonld",
+  "links": [
+    {
+      "rel": "self",
+      "href": "manifest.json",
+      "type": "application/webpub+json"
+    }
+  ],
+  "metadata": {
+    "@type": "http://schema.org/Book",
+    "accessibility": {
+      "summary": "This publication conforms to WCAG 2.0 AA.",
+      "accessMode": [
+        "textual",
+        "visual"
+      ],
+      "accessModeSufficient": [
+        [
+          "textual"
+        ]
+      ],
+      "feature": [
+        "structuralNavigation"
+      ],
+      "hazard": [
+        "none"
+      ]
+    },
+    "altIdentifier": [
+      "urn:uuid:adt-cuaderno5-chapter1"
+    ],
+    "author": "ANEP - Administración Nacional de Educación Pública",
+    "conformsTo": "https://readium.org/webpub-manifest/profiles/epub",
+    "description": "Cuaderno para leer y escribir en quinto - Material educativo para estudiantes de educación primaria en Uruguay",
+    "http://purl.org/dc/terms/created": "2025",
+    "http://purl.org/dc/terms/source": "Digital",
+    "http://purl.org/dc/terms/subject": [
+      "Educación primaria",
+      "Lectura y escritura",
+      "Quinto grado",
+      "Material educativo",
+      "Uruguay",
+      "Español"
+    ],
+    "http://www.idpf.org/2007/opf#version": "2.0",
+    "https://github.com/readium/go-toolkit/releases": "v0.11.0",
+    "identifier": "urn:uuid:adt-cuaderno5-chapter1",
+    "language": "es",
+    "modified": "2025-09-17T00:00:00Z",
+    "published": "2025-01-01T00:00:00Z",
+    "publisher": "ANEP - Administración Nacional de Educación Pública, Uruguay",
+    "subject": [
+      "Educación primaria",
+      "Lectura y escritura",
+      "Quinto grado",
+      "Material educativo",
+      "Uruguay",
+      "Español"
+    ],
+    "title": "Cuaderno para leer y escribir en quinto",
+    "presentation": {
+      "layout": "reflowable"
+    }
+  },
+  "readingOrder": [
+    {
+      "href": "index.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/6_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/7_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/13_0_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/13_1_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/13_2_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/14_0_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/14_1_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/15_0_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/15_1_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/16_0_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/16_1_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/16_2_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/17_0_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/17_1_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/17_2_adt.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/appendix.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/los_biomas.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/mark the clothes.html",
+      "type": "text/html"
+    }
+  ],
+  "resources": [
+    {
+      "href": "PNLD/assets/tailwind_output.css",
+      "type": "text/css"
+    },
+    {
+      "href": "PNLD/assets/libs/font-awesome/all.min.css",
+      "type": "text/css"
+    },
+    {
+      "href": "PNLD/assets/libs/font-awesome/all.min.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/libs/font-awesome/webfonts/fa-solid-900.woff2",
+      "type": "font/woff2"
+    },
+    {
+      "href": "PNLD/assets/libs/font-awesome/webfonts/fa-regular-400.woff2",
+      "type": "font/woff2"
+    },
+    {
+      "href": "PNLD/assets/libs/font-awesome/webfonts/fa-brands-400.woff2",
+      "type": "font/woff2"
+    },
+    {
+      "href": "PNLD/assets/base.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/activity.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/styles.css",
+      "type": "text/css"
+    },
+    {
+      "href": "PNLD/assets/tailwind_css.css",
+      "type": "text/css"
+    },
+    {
+      "href": "PNLD/translations_es.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/translations_en.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/translations_es_uy.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/timecode_output_es.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/timecode_output_en.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/tailwind.config.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "href": "PNLD/assets/config.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/assets/interface.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/assets/nav.html",
+      "type": "text/html"
+    },
+    {
+      "href": "PNLD/assets/glossary_en.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/assets/glossary_es.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/assets/glossary_es_uy.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/assets/interface_translations.json",
+      "type": "application/json"
+    },
+    {
+      "href": "PNLD/assets/sounds/drop.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/assets/sounds/error.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/assets/sounds/reset.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/assets/sounds/success.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/assets/sounds/validate_error.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/assets/sounds/validate_success.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/assets/symbols/biomes.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/cactus.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/deciduous.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/deforestation.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/ecosystem.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/evergreen.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/photosynthesis.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/pollution.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/prairie.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/symbols/smog.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/favicon_io/favicon.ico",
+      "type": "image/x-icon"
+    },
+    {
+      "href": "PNLD/assets/favicon_io/favicon-16x16.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/favicon_io/favicon-32x32.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/favicon_io/apple-touch-icon.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/favicon_io/android-chrome-192x192.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/favicon_io/android-chrome-512x512.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/assets/favicon_io/site.webmanifest",
+      "type": "application/manifest+json"
+    },
+    {
+      "href": "PNLD/assets/modules/admin_popup.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/analytics.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/audio.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/browser_simple_zoom.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/browser_zoom_controller.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/browser_zoom_controller_og.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/character-display.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/character-generator.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/cookies.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/error_utils.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/font_utils.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/interface.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/native_tts.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/native_tts_interface.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/navigation.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/notepad.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/state.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/translations.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/tts_highlighter.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/tts_highlighter_v2.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/tutorial.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/tutorial.css",
+      "type": "text/css"
+    },
+    {
+      "href": "PNLD/assets/modules/ui_utils.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/ui_utils_backup.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/utils.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/video.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/fill_in_blank.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/fill_in_table.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/gibberish_detector.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/matching.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/multiple_choice.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/open_ended.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/profanity_detector.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/send-email.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/sorting.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/sorting_backup.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/sorting_iyad.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/textvalidator.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/true_false.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/assets/modules/activities/validation.js",
+      "type": "application/javascript"
+    },
+    {
+      "href": "PNLD/images/0_img-0-1.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/0_img-0-2.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/0_img-0-3.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/13_img-13-1-v2.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/13_img-13-1.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/13_img-13-2.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/13_img-13-3.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/13_img-13-4.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/13_img-13-5.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/13_img-13-6.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/14_img-14-0.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/14_img-14-1.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/14_img-14-2.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/15_img-15-1.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/15_img-15-2.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/16_img-16-1.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/16_img-16-2.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-1.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-10.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-11.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-12.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-17.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-18.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-19.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-2.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-3.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-4.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-5.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-6.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-7.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-8.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/17_img-17-9.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/7_img-7-1.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/7_img-7-2.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/7_img-7-4.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/7_img-7-6.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/cover.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/croc_pencil.png",
+      "type": "image/png"
+    },
+    {
+      "href": "PNLD/images/dad.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/purple-girl.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/redhair-boy.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/images/water-girl.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-0-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-0-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-0-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-13-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-13-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-13-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-13-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-13-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-13-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-14-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-14-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-14-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-15-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-15-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-16-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-10_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-11_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-12_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-17_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-18_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-7_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-8_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-17-9_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-7-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-7-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-7-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/img-7-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-0-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-0-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-0-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-0-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-0-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-0-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-10_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-11_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-12_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-13_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-14_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-15_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-16_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-17_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-18_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-19_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-20_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-21_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-22_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-7_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-8_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-13-9_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-11_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-12_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-13_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-14_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-15_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-16_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-17_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-7_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-14-8_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-10_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-11_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-12_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-13_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-15_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-16_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-7_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-8_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-15-9_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-10_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-11_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-12_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-13_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-14_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-15_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-16_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-17_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-18_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-19_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-20_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-21_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-22_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-23_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-30_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-8_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-16-9_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-10_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-11_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-12_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-13_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-14_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-15_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-16_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-17_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-18_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-19_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-20_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-21_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-22_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-23_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-24_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-25_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-26_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-27_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-28_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-29_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-30_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-5_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-7_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-8_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-17-9_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-11_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-13_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-14_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-16_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-6_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-8_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-6-9_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-7-0_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-7-1_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-7-2_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-7-3_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/en/text-7-4_en.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-0-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-0-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-0-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-13-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-13-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-13-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-13-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-13-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-13-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-14-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-14-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-14-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-15-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-15-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-16-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-10_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-11_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-12_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-17_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-18_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-7_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-8_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-17-9_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-7-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-7-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-7-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/img-7-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-0-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-0-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-0-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-0-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-0-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-0-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-10_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-11_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-12_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-13_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-14_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-15_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-16_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-17_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-18_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-19_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-20_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-21_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-22_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-7_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-8_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-13-9_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-11_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-12_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-13_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-14_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-15_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-16_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-17_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-7_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-14-8_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-10_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-11_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-12_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-13_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-15_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-16_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-7_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-8_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-15-9_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-10_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-11_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-12_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-13_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-14_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-15_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-16_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-17_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-18_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-19_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-20_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-21_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-22_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-23_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-30_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-8_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-16-9_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-10_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-11_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-12_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-13_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-14_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-15_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-16_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-17_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-18_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-19_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-20_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-21_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-22_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-23_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-24_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-25_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-26_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-27_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-28_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-29_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-30_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-5_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-7_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-8_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-17-9_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-2-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-2-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-11_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-13_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-14_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-16_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-6_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-8_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-6-9_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-7-0_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-7-1_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-7-2_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-7-3_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/audio/es_uy/text-7-4_es_uy.mp3",
+      "type": "audio/mpeg"
+    },
+    {
+      "href": "PNLD/video/0_0.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/6.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/7.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/13_0.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/13_1.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/14_0.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/14_1.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/15_0.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/15_1.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/16_0.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/16_1.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/16_2.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/17_0.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/17_1.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "href": "PNLD/video/17_2.mp4",
+      "type": "video/mp4"
+    }
+  ],
+  "toc": [
+    {
+      "href": "PNLD/6_adt.html",
+      "title": "Índice"
+    },
+    {
+      "href": "PNLD/7_adt.html",
+      "title": "Yo soy Yacaré"
+    },
+    {
+      "href": "PNLD/13_0_adt.html",
+      "title": "Los biomas"
+    },
+    {
+      "href": "PNLD/appendix.html",
+      "title": "Apéndice"
+    }
+  ]
+}
